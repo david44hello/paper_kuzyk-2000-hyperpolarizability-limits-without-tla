@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Fundamental hyperpolarizability limits without the three-level ansatz, all-order Gevrey-1 Stark bounds, half-line Robin sharpness, Kellogg-Banach polarization, and off-resonant dispersion
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, zero dual certificate
+    artifacts, and zero custom axioms, and its proof uses zero custom axioms
+    and imports only Mathlib together with the unconditional KuzykLimits proof
+    modules (Core, MagneticLocalization, GevreyStark, RobinSharpness,
+    ZeroSDPBounds, SingleCellCertificate, ParityHierarchy, ContinuumEnclosure,
+    BanachKelloggTensor, SolutionPhaseAverage, DispersionBounds, and
+    HarmonicWitness). Lean proves five unconditional pure-Mathlib mathematical
+    pillars of Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold
+    Strictly Without the Three-Level Ansatz: (1) universal admissible-class
+    bounds across every gapped local magnetic Schrodinger form system obeying
+    the arbitrary-degree form-level TRK identity, establishing Kuzyk's 26-year
+    conjecture |beta_int| < 772952 / 1000000 < 1 (via an in-kernel exact
+    rational LDL^T dual certificate), uniform zero-SDP bounds
+    -24 / 100 <= gamma_int <= ((1 + sqrt 3) / 2)^2 closing Kuzyk's
+    negative-gamma limit gap, universal all-order Gevrey-1 Stark upper bounds
+    ||e_n|| <= (180 e)^n n! (n >= 2), and unconditional off-resonant dynamic
+    polarizability alpha(omega) <= 1 / (1 - omega^2) with Orr-Ward envelopes
+    (Theorems 3.1, 4.1, 4.2, Appendix B / Section 5.1, Theorem 7.3); (2) a
+    concrete infinite-dimensional Fock-space harmonic oscillator non-vacuity
+    witness inhabiting the exact admissible-class axioms (Section 2); (3) the
+    half-line Robin continuum ground state and exact Riccati polynomial ODE
+    factorial lower bound |e_n| >= (8 sqrt 2)^{-n} n! (Theorem 3.2); (4) the
+    weighted complex-disk outer secant relaxation for arbitrary magnetic fields
+    (Lemma 5.1); and (5) the full Kellogg-Banach symmetric m-multilinear
+    polarization theorem on R^d and 3D solution-phase isotropic observables
+    (Theorem 7.1 and Corollary 7.2). The 768-subcell numerical tightening of
+    Theorem 5.3 and continuum witness enclosure of Section 6.1 remain outside
+    the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.SP, math.FA, physics.optics]
+  msc2020: [81Q10, 81Q15, 81V55, 47A55, 46G25, 90C22]
+sources:
+- title: "Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25174319
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25174319
+  relationship: formalizes
+  note: >-
+    Public v1.02 preprint (main commit c103e7c0ccb31625c8ebb80f84c8d3b5644e051f),
+    Definition 2.1, Theorems 3.1, 3.2, 4.1, 4.2, Lemma 5.1, Appendix B /
+    Section 5.1, Theorem 7.1, Corollary 7.2, and Theorem 7.3.
+- title: "Physical Limits on Electronic Nonlinear Molecular Susceptibilities"
+  authors: [Mark G. Kuzyk]
+  id: 10.1103/PhysRevLett.85.1218
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.85.1218
+  relationship: background
+  note: Original formulation of Kuzyk's fundamental hyperpolarizability limits under the three-level ansatz.
+- title: "Optimizing potential energy functions for maximal intrinsic hyperpolarizability"
+  authors: [Juefei Zhou, Urszula B. Szafruga, David S. Watkins, Mark G. Kuzyk]
+  id: 10.1103/PhysRevA.76.053831
+  type: paper
+  location: https://doi.org/10.1103/PhysRevA.76.053831
+  relationship: background
+  note: Numerical potential-optimization benchmark approaching the Kuzyk hyperpolarizability bound.
+- title: "Perturbation theory of the non-linear optical polarization of an isolated system"
+  authors: [B.J. Orr, J.F. Ward]
+  id: 10.1080/00268977100100481
+  type: paper
+  location: https://doi.org/10.1080/00268977100100481
+  relationship: background
+  note: Sum-over-states finite-frequency dispersion expressions for dynamic hyperpolarizabilities.
+- title: "Spectral and scattering theory of Schrödinger operators related to the stark effect"
+  authors: [J. E. Avron, I. W. Herbst]
+  id: 10.1007/BF01609485
+  type: paper
+  location: https://doi.org/10.1007/BF01609485
+  relationship: background
+  note: Foundational spectral analysis of Stark-effect Schrodinger operators.
+- title: "Stark Effect Revisited"
+  authors: [I. W. Herbst, B. Simon]
+  id: 10.1103/PhysRevLett.41.67
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.41.67
+  relationship: background
+  note: Borel summability and factorial growth of Rayleigh-Schrodinger Stark perturbation series.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Fundamental hyperpolarizability limits without the three-level ansatz, Gevrey-1 Stark bounds, Robin sharpness, and Kellogg-Banach polarization
+  abstract: >-
+    Lean proves five unconditional pure-Mathlib mathematical pillars of Kuzyk's
+    (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the
+    Three-Level Ansatz: universal admissible-class bounds resolving Kuzyk's
+    26-year hyperpolarizability conjecture (|beta_int| < 0.772952 < 1),
+    closing the negative-gamma limit gap (-0.24 <= gamma_int <= ((1+sqrt 3)/2)^2),
+    all-order Gevrey-1 Stark upper bounds ((180 e)^n n!), and off-resonant
+    Orr-Ward dispersion bounds; an infinite-dimensional Fock harmonic
+    oscillator non-vacuity witness; matching factorial lower bounds on the
+    gapped half-line Robin Hamiltonian; weighted complex-disk outer secant
+    relaxation for arbitrary magnetic fields; and the full Kellogg-Banach
+    symmetric multilinear polarization theorem on R^d with 3D solution-phase
+    averages, using zero custom definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    KuzykLimitsTarget.kuzyk_hyperpolarizability_limits_core alone is compared.
+    Zero custom definitions, zero custom interface structures, zero proof
+    certificate matrices, and zero custom axioms appear in RegistryChallenge,
+    which imports only Mathlib and contains one intentional comparison
+    placeholder. RegistrySolution imports Mathlib together with the
+    unconditional KuzykLimits library, with zero open proofs and zero custom
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone KuzykLimitsTarget formalization and its unconditional
+      KuzykLimits proof modules. Separate Google Gemini sessions independently
+      reviewed the statement, scope, and package and verified the proofs. No
+      human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes all five unconditional pure-Mathlib
+    mathematical pillars of Definition 2.1, Theorems 3.1, 3.2, 4.1, 4.2,
+    Lemma 5.1, Appendix B / Section 5.1, Theorem 7.1, Corollary 7.2, and
+    Theorem 7.3 verbatim with zero custom definitions. The 768-subcell
+    numerical tightening of Theorem 5.3 and continuum witness enclosure of
+    Section 6.1 remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent sessions checked all five pillars of
+    KuzykLimitsTarget.kuzyk_hyperpolarizability_limits_core and verified exact
+    scope and printed numbering against public v1.02.
+alignment:
+  namespace: KuzykLimitsTarget
+  statements:
+  - source: >-
+      (1) Universal admissible-class bounds across Definition 2.1 / Eq. (2.3):
+      |beta_raw| <= 271269601583/800000000000 and |beta_int| < 772952/1000000 < 1
+      (Appendix B / Section 5.1), -24/100 <= gamma_int <= ((1 + sqrt 3)/2)^2
+      (Theorems 4.1 & 4.2), all-order Gevrey-1 Stark upper bound
+      ||e_n|| <= (180 e)^n n! (Theorem 3.1), and off-resonant dynamic
+      polarizability alpha(omega) <= 1/(1 - omega^2) with Orr-Ward envelopes
+      (Theorem 7.3). (2) Concrete infinite-dimensional Fock-space harmonic
+      oscillator non-vacuity witness (Section 2). (3) Half-line Robin
+      Hamiltonian continuum ground state and Riccati ODE factorial lower bound
+      (8 sqrt 2)^{-n} n! <= e_n with e_2 = 1/16, e_3 = 5/(64 sqrt 2)
+      (Theorem 3.2). (4) Weighted complex-disk outer secant relaxation
+      (Lemma 5.1). (5) Full Kellogg-Banach symmetric m-multilinear polarization
+      on R^d and 3D solution-phase isotropic averages (Theorem 7.1,
+      Corollary 7.2).
+    lean: KuzykLimitsTarget.kuzyk_hyperpolarizability_limits_core
+    module: RegistryChallenge
+    status: proved

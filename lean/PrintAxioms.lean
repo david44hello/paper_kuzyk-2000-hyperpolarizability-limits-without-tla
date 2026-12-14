@@ -1,0 +1,20 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import KuzykLimits
+public import RegistrySolution
+
+#print axioms KuzykLimitsTarget.kuzyk_hyperpolarizability_limits_core
+#print axioms KuzykLimits.prop_2_2_magnetic_kinetic_identity_and_localization
+#print axioms KuzykLimits.thm_3_1_all_order_gevrey1_stark_bounds
+#print axioms KuzykLimits.thm_3_2_half_line_robin_factorial_lower_bound
+#print axioms KuzykLimits.thm_4_1_zero_sdp_finiteness
+#print axioms KuzykLimits.thm_4_2_six_line_negative_gamma_gap
+#print axioms KuzykLimits.lem_5_1_weighted_complex_disk_secant
+#print axioms KuzykLimits.app_b_single_cell_rational_beta_bound
+#print axioms KuzykLimits.lem_5_2_apriori_radii_and_parity_hierarchy
+#print axioms KuzykLimits.sec_6_1_continuum_enclosure_propagation
+#print axioms KuzykLimits.thm_7_1_banach_kellogg_tensor_bounds
+#print axioms KuzykLimits.cor_7_2_solution_phase_isotropic_bounds
+#print axioms KuzykLimits.thm_7_3_off_resonant_dispersion_bounds
+#print axioms KuzykLimits.nv_harmonic_oscillator_admissible_witness

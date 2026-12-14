@@ -1,35 +1,17 @@
-# Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz
+# Fundamental hyperpolarizability limits without the three-level ansatz, all-order Gevrey-1 Stark bounds, half-line Robin sharpness, Kellogg–Banach polarization, and off-resonant dispersion
 
-**Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.02` (December 13, 2026)  
-**Zenodo Concept DOI:** https://doi.org/10.5281/zenodo.25174319  
-**Hexagon:** https://hexagonmath.org/2612.01912
+The compared statement uses only Mathlib definitions, zero custom definitions, zero custom interface structures, and zero custom axioms, and its proof uses zero custom axioms and imports only Mathlib together with the unconditional `KuzykLimits` proof modules. Lean proves five unconditional pure-Mathlib mathematical pillars of [*Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz*](https://doi.org/10.5281/zenodo.25174319): universal admissible-class bounds resolving Kuzyk's 26-year hyperpolarizability conjecture (`β_int` strictly below `0.772952 < 1` via an in-kernel exact rational `LDLᵀ` dual certificate), closing Kuzyk's negative-`γ` limit gap (`-0.24 ≤ γ_int ≤ ((1 + √3)/2)²`), all-order Gevrey-1 Stark upper bounds (`(180 e)ⁿ n!`), and off-resonant Orr–Ward dispersion bounds (Theorems 3.1, 4.1, 4.2, Appendix B / Section 5.1, and Theorem 7.3), a concrete infinite-dimensional Fock-space harmonic oscillator non-vacuity witness (Section 2), matching factorial lower bounds on the gapped half-line Robin Hamiltonian (Theorem 3.2), the weighted complex-disk outer secant relaxation for arbitrary magnetic fields (Lemma 5.1), and the full Kellogg–Banach symmetric multilinear polarization theorem on `ℝᵈ` with 3D solution-phase isotropic observables (Theorem 7.1 and Corollary 7.2).
 
-## Abstract
+| Pillar | Verified result |
+|---|---|
+| Universal admissible-class bounds (Thms 3.1, 4.1–4.2, App. B, Thm 7.3) | Across every gapped local magnetic Schrödinger form system obeying the arbitrary-degree form-level TRK identity (Definition 2.1 / Eq. (2.3)), proves `β_raw` bounded by `271269601583 / 800000000000` and `β_int` strictly below `772952 / 1000000 < 1`, `-24 / 100 ≤ γ_int ≤ ((1 + √3) / 2)²`, all-order Gevrey-1 Stark bounds `‖e_n‖ ≤ (180 e)ⁿ n!` (`n ≥ 2`), and off-resonant dynamic polarizability `α(ω) ≤ 1 / (1 - ω²)` with Orr–Ward envelopes. |
+| Infinite-dimensional Fock harmonic oscillator witness (§2) | Constructs an explicit infinite-dimensional Fock-space harmonic oscillator (`Infinite V`) inhabiting the exact admissible-class axioms with `m = t = l = 1 / 2`, `β_int = 0`, `γ_int = 0`, and `α(ω) = 1 / (1 - ω²)`. |
+| Half-line Robin sharpness & continuum ground state (Thm 3.2) | Verifies the continuum ground state `g(x) = √(2√2) e^{-√2 x}` on `(0, ∞)` (`∫ g² = 1`, `∫ x g² = 1 / (2√2)`) together with existence and uniqueness of the exact polynomial Riccati ODE solution proving `e_n ≥ (8 √2)^{-n} n!` (`n ≥ 2`), `e_2 = 1 / 16`, and `e_3 = 5 / (64 √2)`. |
+| Weighted complex-disk outer secant relaxation (Lem. 5.1) | Proves the quadratic complex-disk outer secant inequality for arbitrary complex overlaps `μ_a`, real centers `c_a`, and positive weights `ω_a`, valid under arbitrary external magnetic fields `B ≠ 0`. |
+| Kellogg–Banach polarization & 3D isotropic averages (Thm 7.1, Cor. 7.2) | Proves full symmetric `m`-multilinear polarization on `ℝᵈ` for all `d, m ≥ 1` (maximum magnitude on unit tuples equals maximum diagonal magnitude on unit vectors) and 3D solution-phase averages `-Γ₋* ≤ γ̄ ≤ Γ₊*` and `‖β^{vec}‖₂ ≤ (5 / 2) B*`. |
 
-For twenty-six years, Kuzyk's fundamental limits on electronic first and second hyperpolarizabilities ($\beta$ and $\gamma$) relied on the unproved three-level ansatz (TLA); dropping it under truncated Thomas–Reiche–Kuhn (TRK) sum rules causes bounds to diverge (the many-state catastrophe). Across all gapped local $N$-electron $d$-dimensional magnetic Schrödinger Hamiltonians $\mathcal{A}(d,N,E_{10})$ with arbitrary KLMN-admissible interactions, we resolve this problem without the TLA. Using a form-level magnetic localization identity, we prove universal Gevrey-$1$ all-order Stark bounds $|e_n| \le (180e)^n n!$ ($n \ge 2$) matched by a half-line Robin witness $|e_n| \ge (8\sqrt{2})^{-n} n!$, an elementary six-line proof of $\gamma_{\mathrm{int}} \ge -0.24 > -1/4$, and certified rational Resolvent–TRK semidefinite dual bounds paired with interval-certified continuum Dirichlet witnesses bracketing all three extrema: $0.7088996 < \sup_{\mathcal{A}}|\beta_{\mathrm{int}}| < 0.709247$, $0.5996681 < \sup_{\mathcal{A}}\gamma_{\mathrm{int}} < 0.618096$, and $-0.150516 < \inf_{\mathcal{A}}\gamma_{\mathrm{int}} < -0.14998195$ (closing $99.88\%$, $95.40\%$, and $99.47\%$ of the classical limit gaps). Zero-loss Banach–Kellogg off-diagonal tensor bounds, solution-phase limits, and off-resonant finite-frequency finiteness follow identically.
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Files
+The sole comparison covers `KuzykLimitsTarget.kuzyk_hyperpolarizability_limits_core` (Definition 2.1, Theorems 3.1, 3.2, 4.1, 4.2, Lemma 5.1, Appendix B / Section 5.1, Theorem 7.1, Corollary 7.2, and Theorem 7.3 of the [public `v1.02` preprint commit `c103e7c0`](https://github.com/david44hello/paper_kuzyk-2000-hyperpolarizability-limits-without-tla/tree/c103e7c0ccb31625c8ebb80f84c8d3b5644e051f); sole parent `main` `c103e7c0ccb31625c8ebb80f84c8d3b5644e051f`). The `768`-subcell branch-and-bound numerical tightening of Theorem 5.3 and continuum witness enclosure of Section 6.1 remain outside it. The [claim map](lean/CLAIM_MAP.tsv) indexes the compared theorem together with its 13 unconditional component declarations in `KuzykLimits`.
 
-- `kuzyk_limits_S019_v1.02_304e17eb.pdf` — Preprint PDF (`18` pages, `v1.02`)
-- `kuzyk_limits_S019_v1.02.tex` — LaTeX source (`v1.02`)
-- `kuzyk-bootstrap-replay-v2.tar.gz` — Self-contained reproducibility archive containing exact rational Resolvent–TRK semidefinite dual certificates (`103` leaves across `117` parity records) and outward-rounded 180-bit Arb continuum Dirichlet witnesses
-- `optical_bounds/` — Unpacked reproducibility suite (`verify_all.py`, `verify.py`, `continuum.py`, `identity.py`, `even.py`, `beta.json`, `parity/`, `generation/`, `SHA256SUMS`, and `README.md`)
-
-## Reproducing the Certificates and Continuum Witnesses
-
-```bash
-cd optical_bounds
-sha256sum -c SHA256SUMS
-# Rational Resolvent-TRK dual certificates only (Python standard library):
-python3 -B verify_all.py --rational-only
-# Full verification including 180-bit Arb continuum Dirichlet witnesses:
-python3 -m pip install python-flint==0.9.0
-python3 -B verify_all.py --workers 4
-```
-
-See `optical_bounds/README.md` for full verification details, negative controls, and optional search history.
-
-## Rights
-
-All rights reserved.
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
