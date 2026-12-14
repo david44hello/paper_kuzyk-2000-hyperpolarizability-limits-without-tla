@@ -1,0 +1,1115 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,needspace}
+\usepackage[noadjust]{cite}
+\usepackage[margin=0.91in]{geometry}
+\raggedbottom
+\emergencystretch=1.5em
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,shapes.geometric}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\definecolor{failsK}{RGB}{204,58,52}
+\definecolor{holdsK}{RGB}{20,130,85}
+\definecolor{priorK}{RGB}{152,202,166}
+\definecolor{archBlue}{RGB}{34,94,168}
+\definecolor{archAmber}{RGB}{196,112,18}
+\definecolor{archSlate}{RGB}{90,98,110}
+\definecolor{paleGray}{RGB}{226,229,234}
+
+\hypersetup{
+  pdftitle={Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\repart}{Re}
+\DeclareMathOperator{\impart}{Im}
+\renewcommand{\Re}{\repart}
+\renewcommand{\Im}{\impart}
+
+\title[Kuzyk's Fundamental Hyperpolarizability Limits Without TLA]{Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 13, 2026. This version: December 13, 2026.}}
+\subjclass[2020]{Primary 81V55, 81Q15, 78A60; Secondary 47A55, 90C22}
+\keywords{Kuzyk fundamental limits, nonlinear optics, hyperpolarizability, Thomas--Reiche--Kuhn sum rules, quantum bootstrap, semidefinite programming, Stark perturbation theory}
+
+\begin{document}
+
+\begin{abstract}
+For twenty-six years, Kuzyk's fundamental limits on electronic first and second hyperpolarizabilities ($\beta$ and $\gamma$) relied on the unproved three-level ansatz (TLA); dropping it under truncated Thomas--Reiche--Kuhn (TRK) sum rules causes bounds to diverge (the many-state catastrophe). Across all gapped local $N$-electron $d$-dimensional magnetic Schr\"odinger Hamiltonians $\mathcal{A}(d,N,E_{10})$ with arbitrary KLMN-admissible interactions, we resolve this problem without the TLA. Using a form-level magnetic localization identity, we prove universal Gevrey-$1$ all-order Stark bounds $|e_n| \le (180e)^n n!$ ($n \ge 2$) matched by a half-line Robin witness $|e_n| \ge (8\sqrt{2})^{-n} n!$, an elementary six-line proof of $\gamma_{\mathrm{int}} \ge -0.24 > -1/4$, and certified rational Resolvent--TRK semidefinite dual bounds paired with interval-certified continuum Dirichlet witnesses bracketing all three extrema: $0.7088996 < \sup_{\mathcal{A}}|\beta_{\mathrm{int}}| < 0.709247$, $0.5996681 < \sup_{\mathcal{A}}\gamma_{\mathrm{int}} < 0.618096$, and $-0.150516 < \inf_{\mathcal{A}}\gamma_{\mathrm{int}} < -0.14998195$ (closing $99.88\%$, $95.40\%$, and $99.47\%$ of the classical limit gaps). Zero-loss Banach--Kellogg off-diagonal tensor bounds, solution-phase limits, and off-resonant finite-frequency finiteness follow identically.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Understanding the ultimate physical limits of nonlinear optical susceptibilities is a central problem connecting quantum mechanics, molecular physics, quantum chemistry, and photonic materials design. In 2000, Kuzyk~\cite{Kuz00a,Kuz00b} formulated scale-invariant fundamental limits for the off-resonant static first and second electronic hyperpolarizabilities of an $N$-electron quantum system with ground-to-first-excited transition energy $E_{10} = E_1 - E_0 > 0$. In Kuzyk's dipole-expansion ($T$-) convention $p(F) = -E'(F) = \alpha F + \beta F^2 + \gamma F^3 + \cdots$ (equivalently $E(F) = E_0 - \frac{1}{2}\alpha F^2 - \frac{1}{3}\beta F^3 - \frac{1}{4}\gamma F^4 - \cdots$, so $\beta = -3e_3 = 3\langle y, X y\rangle$ and $\gamma = -4e_4 = 4(\langle Q X y, R Q X y\rangle - t\|y\|^2)$; in the Taylor-$B$ convention with $1/k!$ prefactors both $\beta$ and $\beta_{\max}$ scale by $2!$, and both $\gamma$ and $\gamma_{\max}$ by $3!$, leaving the intrinsic ratios $\beta_{\mathrm{int}}$ and $\gamma_{\mathrm{int}}$ identically invariant), the fundamental scales are
+\begin{equation}\label{eq:kuzyk-scales}
+  \alpha_{\max} = \frac{(e\hbar)^2 N}{m E_{10}^2}, \qquad
+  \beta_{\max} = 3^{1/4}\!\left(\frac{e\hbar}{\sqrt{m}}\right)^{\!3}\frac{N^{3/2}}{E_{10}^{7/2}}, \qquad
+  \gamma_{\max} = 4\!\left(\frac{e\hbar}{\sqrt{m}}\right)^{\!4}\frac{N^2}{E_{10}^5}.
+\end{equation}
+In scaled units $\hbar = m = e = E_{10} = 1$ with normalized centered dipole coordinate $X = N^{-1/2}\sum_{a=1}^N \hat{\mathbf{e}}\cdot\mathbf{r}_a - \bar{X}_0$ (which factors out $N$ identically so that $\alpha_{\max} = 1$), the convention-independent intrinsic susceptibilities are $\alpha_{\mathrm{int}} := \alpha/\alpha_{\max} = -2e_2$, $\beta_{\mathrm{int}} := \beta/\beta_{\max} = 3^{3/4}\langle y, X y\rangle$, and $\gamma_{\mathrm{int}} := \gamma/\gamma_{\max} = \langle Q X y, R Q X y\rangle - t\|y\|^2$. Under the three-level ansatz (TLA), Kuzyk obtained the classical range $|\beta_{\mathrm{int}}| \le 1$ and $-\frac{1}{4} \le \gamma_{\mathrm{int}} \le 1$~\cite{Kuz00a,Kuz00b}.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=axA,
+  width=13.20cm, height=3.40cm,
+  scale only axis,
+  xmin=0, xmax=2.38,
+  ymin=0, ymax=3.15,
+  xtick={0, 0.5, 0.709, 1.0, 1.5, 2.0, 2.202},
+  xticklabels={$0$, $0.5$, $0.709$, $1.0$, $1.5$, $2.0$, $2.202$},
+  ytick={0.75, 2.15},
+  yticklabels={AFTER\\(this paper), BEFORE\\(prior art)},
+  yticklabel style={font=\footnotesize\bfseries, align=right},
+  xlabel={Intrinsic first hyperpolarizability $|\beta_{\mathrm{int}}|$},
+  xlabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  xmajorgrids=true, grid style={black!10},
+  title={(a) First hyperpolarizability $|\beta_{\mathrm{int}}|$: TLA-free divergence resolved ($99.88\%$ closed)},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \fill[paleGray] (axis cs:0, 1.78) rectangle (axis cs:1.0, 2.52);
+  \fill[failsK!16] (axis cs:1.0, 1.78) rectangle (axis cs:2.38, 2.52);
+  \draw[black!55, line width=0.8pt] (axis cs:0, 1.78) rectangle (axis cs:1.0, 2.52);
+  \draw[failsK, line width=1.1pt, dashed] (axis cs:1.0, 1.65) -- (axis cs:1.0, 2.65);
+  \draw[->, >=Latex, failsK, line width=1.2pt] (axis cs:1.04, 2.15) -- (axis cs:2.32, 2.15);
+  \node[font=\scriptsize, text=failsK!90!black, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.2pt]
+    at (axis cs:1.68, 2.40) {Shafei--Kuzyk (2013): TLA-free $\to +\infty$};
+  \node[font=\scriptsize, text=black!80] at (axis cs:0.35, 2.15) {TLA range $[0,1]$};
+  \draw[archBlue, line width=1.2pt] (axis cs:0.708951, 1.78) -- (axis cs:0.708951, 2.52);
+  \node[font=\scriptsize, text=archBlue, anchor=south, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:0.709, 2.56) {Prior num. $\approx 0.709$};
+
+  \fill[holdsK!22] (axis cs:0, 0.38) rectangle (axis cs:0.709247, 1.12);
+  \draw[holdsK!90!black, line width=1.0pt] (axis cs:0, 0.38) rectangle (axis cs:0.709247, 1.12);
+  \fill[holdsK!90!black] (axis cs:0.704, 0.34) rectangle (axis cs:0.715, 1.16);
+  \draw[archAmber, line width=1.2pt, densely dashed] (axis cs:0.772952, 0.38) -- (axis cs:0.772952, 1.12);
+  \draw[archSlate, line width=1.1pt, dotted] (axis cs:2.202, 0.38) -- (axis cs:2.202, 1.12);
+  \node[font=\scriptsize\bfseries, text=holdsK!90!black, anchor=west, align=left, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:0.86, 1.05) {Certified bracket $(0.7088996, 0.709247)$\\[-1pt]($99.88\%$ of gap closed)};
+  \draw[->, >=Latex, holdsK!90!black, line width=0.8pt] (axis cs:0.85, 0.96) -- (axis cs:0.72, 0.85);
+  \node[font=\scriptsize, text=archAmber!90!black, anchor=west, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt]
+    at (axis cs:0.86, 0.38) {1-cell rational $< 0.773$};
+  \draw[->, >=Latex, archAmber!90!black, line width=0.7pt] (axis cs:0.85, 0.40) -- (axis cs:0.778, 0.56);
+  \node[font=\scriptsize, text=archSlate, anchor=east, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt]
+    at (axis cs:2.17, 0.38) {Zero-SDP $\le 2.202$};
+\end{axis}
+
+\begin{axis}[
+  name=axB,
+  at={(axA.below south west)}, anchor=above north west, yshift=-0.34cm,
+  width=13.20cm, height=3.40cm,
+  scale only axis,
+  xmin=-0.36, xmax=1.18,
+  ymin=0, ymax=3.15,
+  xtick={-0.25, 0, 0.25, 0.60, 1.0},
+  xticklabels={$-0.25$, $0$, $0.25$, $0.60$, $1.0$},
+  ytick={0.75, 2.15},
+  yticklabels={AFTER\\(this paper), BEFORE\\(prior art)},
+  yticklabel style={font=\footnotesize\bfseries, align=right},
+  xlabel={Intrinsic second hyperpolarizability $\gamma_{\mathrm{int}}$},
+  xlabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  xmajorgrids=true, grid style={black!10},
+  title={(b) Second hyperpolarizability $\gamma_{\mathrm{int}}$: floor $-0.24$ \& certified brackets},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \fill[failsK!16] (axis cs:-0.36, 1.78) rectangle (axis cs:-0.25, 2.52);
+  \fill[paleGray] (axis cs:-0.25, 1.78) rectangle (axis cs:1.00, 2.52);
+  \fill[failsK!16] (axis cs:1.00, 1.78) rectangle (axis cs:1.18, 2.52);
+  \draw[black!55, line width=0.8pt] (axis cs:-0.25, 1.78) rectangle (axis cs:1.00, 2.52);
+  \draw[archBlue, line width=1.2pt] (axis cs:-0.15, 1.78) -- (axis cs:-0.15, 2.52);
+  \draw[archBlue, line width=1.2pt] (axis cs:0.60, 1.78) -- (axis cs:0.60, 2.52);
+  \node[font=\scriptsize, text=black!80] at (axis cs:0.22, 2.15) {TLA range $[-0.25, +1.00]$};
+  \node[font=\scriptsize, text=archBlue, anchor=south, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (axis cs:0.22, 2.56) {Prior num. $[-0.15, +0.60]$};
+  \draw[->, >=Latex, failsK, line width=1.0pt] (axis cs:1.01, 2.15) -- (axis cs:1.17, 2.15);
+  \draw[->, >=Latex, failsK, line width=1.0pt] (axis cs:-0.255, 2.15) -- (axis cs:-0.35, 2.15);
+  \node[font=\scriptsize, text=failsK!90!black, anchor=east] at (axis cs:1.17, 2.72) {Truncated TLA-free $\to \pm\infty$};
+
+  \fill[holdsK!22] (axis cs:-0.150516, 0.38) rectangle (axis cs:0.618096, 1.12);
+  \draw[holdsK!90!black, line width=1.0pt] (axis cs:-0.150516, 0.38) rectangle (axis cs:0.618096, 1.12);
+  \fill[holdsK!90!black] (axis cs:-0.154, 0.34) rectangle (axis cs:-0.146, 1.16);
+  \fill[holdsK!90!black] (axis cs:0.599668, 0.34) rectangle (axis cs:0.618096, 1.16);
+  \draw[archAmber, line width=1.3pt, densely dashed] (axis cs:-0.24, 0.36) -- (axis cs:-0.24, 1.14);
+  \node[font=\scriptsize, text=archAmber!90!black, anchor=south west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt]
+    at (axis cs:-0.32, 1.34) {Floor $-0.24$};
+  \draw[->, >=Latex, archAmber!90!black, line width=0.7pt] (axis cs:-0.24, 1.33) -- (axis cs:-0.24, 1.16);
+  \node[font=\scriptsize\bfseries, text=holdsK!90!black, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:-0.10, 0.75) {$(-0.15052,-0.14998)$ ($99.47\%$)};
+  \node[font=\scriptsize\bfseries, text=holdsK!90!black, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:0.655, 0.75) {$(+0.59966,+0.61810)$ ($95.40\%$)};
+  \draw[->, >=Latex, holdsK!90!black, line width=0.75pt] (axis cs:0.650, 0.75) -- (axis cs:0.622, 0.75);
+\end{axis}
+
+\begin{axis}[
+  name=axC,
+  at={(axB.below south west)}, anchor=above north west, yshift=-0.34cm,
+  width=13.20cm, height=3.85cm,
+  scale only axis,
+  xmin=1.7, xmax=12.3,
+  ymin=-15, ymax=46,
+  xtick={2,4,6,8,10,12},
+  ytick={-10, 0, 10, 20, 30, 40},
+  xlabel={Rayleigh--Schr\"odinger Stark order $n$},
+  ylabel={$\log_{10}\!\bigl(|e_n|/n!\bigr)$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={black!10},
+  legend style={font=\tiny, at={(0.015,0.975)}, anchor=north west, fill=white, fill opacity=0.96,
+                draw=black!25, rounded corners=2pt, inner sep=1.6pt, row sep=0.1pt, cells={anchor=west}},
+  title={(c) All-order Stark bounds: universal Gevrey-$1$ ceiling vs.\ Robin sharpness},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \addplot[holdsK, line width=1.65pt, mark=*, mark size=1.8pt]
+    coordinates {(2,5.379) (3,8.069) (4,10.758) (5,13.448) (6,16.137) (7,18.827) (8,21.517) (9,24.206) (10,26.896) (11,29.585) (12,32.275)};
+  \addlegendentry{AFTER: Universal upper bound $(180e)^n n!$ (Thm.~\ref{thm:gevrey})}
+
+  \addplot[archBlue, line width=1.65pt, densely dashed, mark=square*, mark size=1.8pt]
+    coordinates {(2,-2.107) (3,-3.161) (4,-4.214) (5,-5.268) (6,-6.322) (7,-7.375) (8,-8.429) (9,-9.482) (10,-10.536) (11,-11.590) (12,-12.643)};
+  \addlegendentry{AFTER: Gapped Robin witness lower bound $(8\sqrt{2})^{-n} n!$ (Thm.~\ref{thm:robin})}
+
+  \node[font=\scriptsize, text=failsK!90!black, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.4pt]
+    at (axis cs:2.25, 1.5) {BEFORE: no potential-independent bound from $(E_{10}, N)$};
+  \node[font=\scriptsize, text=holdsK!90!black, anchor=east, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.4pt]
+    at (axis cs:11.85, 8.5) {Both linear in $n$ $\Rightarrow$ sharp Gevrey-$1$ factorial growth};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Before-and-after resolution of Kuzyk's twenty-six-year fundamental limits and all-order Stark bounds across $\mathcal{A}(d, N, E_{10})$.}
+(a)~Intrinsic first hyperpolarizability $|\beta_{\mathrm{int}}|$: dropping the TLA under truncated TRK sum rules caused bounds to diverge~\cite{SK13} (red region); our form-level TRK bootstrap establishes an elementary zero-SDP ceiling ($2.202$), a single-cell rational proof ($< 0.773 < 1$), and a two-sided continuum bracket $(0.7088996, 0.709247)$ closing $99.88\%$ of the classical gap (dark green bracket bands thickened slightly for legibility; panel~(b) prints conservative outward-rounded endpoints).
+(b)~Intrinsic second hyperpolarizability $\gamma_{\mathrm{int}}$: an elementary six-line proof strictly beats the $-0.25$ two-level floor ($\gamma_{\mathrm{int}} \ge -0.24$), and certified two-sided continuum brackets close $99.47\%$ of the negative gap and $95.40\%$ of the positive gap.
+(c)~Normalized all-order Stark coefficients $\log_{10}(|e_n|/n!)$: universal Gevrey-$1$ finiteness $|e_n| \le (180e)^n n!$ paired with a gapped half-line Robin witness $|e_n| \ge (8\sqrt{2})^{-n} n!$ establishes sharp factorial growth across $\mathcal{A}$.}
+\label{fig:before-after}
+\end{figure}
+
+Despite twenty-six years of theoretical and numerical work on this landmark nonlinear-optics problem, three foundational mathematical questions remained open:
+\begin{enumerate}
+\item \emph{The many-state catastrophe (finiteness without the TLA).} Kuzyk's original derivation assumes the unproved three-level ansatz (TLA), which restricts the dominant response to three eigenstates. Shafei and Kuzyk~\cite{SK13} proved that dropping the TLA while retaining only truncated Thomas--Reiche--Kuhn (TRK) sum rules causes the upper bound on $|\beta_{\mathrm{int}}|$ to diverge to $+\infty$ as the state count grows, leaving open even whether $\beta_{\mathrm{int}}$, $\gamma_{\mathrm{int}}$, or higher-order static hyperpolarizabilities are universally finite solely from $E_{10}$ and $N$.
+\item \emph{The three universal limit gaps ($|\beta_{\mathrm{int}}| \lesssim 0.708951$, $-0.15 \lesssim \gamma_{\mathrm{int}} \lesssim 0.60$).} Direct variational optimization of one-dimensional local potentials~\cite{ZKW06,ZSWK07,ALWP12}, two- and three-dimensional electrons in external electromagnetic fields~\cite{WK09}, interacting multi-electron Coulomb systems~\cite{WK11}, and quantum graphs~\cite{LSSK13,LK13} consistently saturated near $|\beta_{\mathrm{int}}| \approx 0.708951$ (about $30\%$ below $1$) and $-0.15 \lesssim \gamma_{\mathrm{int}} \lesssim 0.60$ (about $40\%$ inside $[-1/4, 1]$). Dalgarno--Lewis perturbation theory eliminated explicit excited-state sums~\cite{MLK16}, and Monte Carlo sampling of TRK-compliant spectra~\cite{LMCK17} extrapolated to $|\beta_{\mathrm{int}}| \approx 0.71$ and $\gamma_{\mathrm{int}} \in [-0.15, 0.60]$ without proof. Meanwhile, matrix quantum-mechanics semidefinite-programming (SDP) bootstraps~\cite{HHK20} targeted ground-state energies and spectra rather than third- and fourth-order optical response tensors.
+\item \emph{All-order Stark bounds, full tensors, and off-resonant dispersion.} Classical rigorous analyses of factorial divergence and Borel summability of Stark series~\cite{AH77,GG78,HS78,BGHS79,SACO79,Sim82,Hun86} rely on potential-specific complex dilation or WKB instanton actions whose growth constants depend on $V$. Whether a potential-independent all-order bound follows solely from $E_{10}$ and $N$, and how diagonal static limits extend to off-diagonal tensors, arbitrary magnetic fields, and finite sub-resonant frequencies via Orr--Ward dispersion~\cite{OW71} and Banach--Kellogg polarization~\cite{Kel28,Ban38}, remained open. (Recent crystal quantum-geometry studies establish topological lower bounds on bulk $\chi^{(3)}$~\cite{JSP25} and upper bounds on shift currents~\cite{TR19}, leaving the isolated multi-electron microscopic limit gaps untouched.)
+\end{enumerate}
+
+
+\begin{table}[!t]
+\centering
+\caption{Summary of classical TLA limits~\cite{Kuz00a,Kuz00b}, prior numerical benchmarks~\cite{ALWP12,LMCK17}, and our certified two-sided continuum brackets across $\mathcal{A}(d, N, E_{10})$ (Theorems~\ref{thm:sdp-bounds} and~\ref{thm:witnesses}). Relative width is $\text{width}/|\text{inner}|$, and fraction of limit gap closed is $1 - (\text{bracket width})/|\text{TLA} - \text{inner}|$. Note that the brackets certify rigorous two-sided bounds on the extrema without claiming exact closed-form single values.}\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Observable & TLA~\cite{Kuz00a,Kuz00b} & Prior num.~\cite{ALWP12,LMCK17} & Inner witness & Outer bound & Bracket width & Gap closed \\
+\midrule
+$\sup_{\mathcal{A}} |\beta_{\mathrm{int}}|$ & $1.000000$ & $\approx 0.708951$ & $> 0.7088996$ & $< 0.7092466$ & $0.000347$ ($0.049\%$) & $\mathbf{99.88\%}$ \\
+$\inf_{\mathcal{A}} \gamma_{\mathrm{int}}$ & $-0.250000$ & $\approx -0.15$ & $< -0.14998195$ & $> -0.1505160$ & $0.000534$ ($0.36\%$) & $\mathbf{99.47\%}$ \\
+$\sup_{\mathcal{A}} \gamma_{\mathrm{int}}$ & $+1.000000$ & $\approx +0.60$ & $> +0.5996681$ & $< +0.6180953$ & $0.018427$ ($3.07\%$) & $\mathbf{95.40\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Summary of Main Results}\label{subsec:summary}
+
+Working in the general Kato--Lions--Lax--Milgram--Nelson (KLMN)-admissible class $\mathcal{A}(d, N, E_{10})$ of gapped local $N$-electron $d$-dimensional magnetic Schr\"odinger Hamiltonians (Section~\ref{sec:class}), we establish six main results summarized quantitatively in Figure~\ref{fig:before-after} and Table~\ref{tab:summary}:
+\begin{enumerate}
+\item \emph{Form-level magnetic localization and exact arbitrary-degree TRK algebra (Section~\ref{sec:class}, Theorem~\ref{thm:loc-trk}).} Every $(H, X_{\mathrm{raw}}) \in \mathcal{A}$ automatically has finite ground-state dipole variance (requiring no prior moment assumption), universal exponential localization $e^{\alpha|X|}\psi \in \mathcal{Q}(H)$ for all $\alpha < \sqrt{2}$ across all Dalgarno--Lewis response states, and the exact form-level identity~\eqref{eq:trk-form} eliminating the unknown potential $V$ and magnetic vector potential $\mathbf{A}$ identically without assuming $X^p\psi \in \Dom(H)$.
+\item \emph{All-order universal Gevrey-$1$ Stark bounds and matching Robin sharpness (Section~\ref{sec:gevrey}, Theorems~\ref{thm:gevrey}--\ref{thm:robin}).} Every formal Rayleigh--Schr\"odinger Stark coefficient satisfies $|e_n| \le (180e)^n n!$ for all $n \ge 2$ solely from $E_{10}$ and $N$ (eliminating the many-state catastrophe at every order simultaneously), while the gapped half-line Robin Hamiltonian $H_{\mathrm{raw}} = -\frac{1}{2}\partial_x^2$ with $\psi'(0) = -\sqrt{2}\,\psi(0)$ satisfies $|e_n| \ge (8\sqrt{2})^{-n} n!$ for every $n \ge 2$, proving that factorial growth is sharp across $\mathcal{A}$.
+\item \emph{Elementary zero-SDP finiteness and six-line analytical closure of the negative-$\gamma$ gap (Section~\ref{sec:zero-sdp}, Theorems~\ref{thm:four-line}--\ref{thm:six-line}).} Purely algebraically, $|\beta_{\mathrm{int}}| \le 3^{3/4}(1+\sqrt{3})/(2\sqrt{2}) \approx 2.202$ and $\gamma_{\mathrm{int}} \ge -0.24 > -1/4$ uniformly across $\mathcal{A}$, strictly beating Kuzyk's naive $-1/4$ floor without any SDP or numerical computation.
+\item \emph{Certified Resolvent--TRK quantum bootstrap closing all three limit gaps (Section~\ref{sec:sdp}, Theorem~\ref{thm:sdp-bounds}).} Exact rational $LDL^T$ dual certificates of our iterative parity gap-defect SDP hierarchy---valid for arbitrary external magnetic fields $\mathbf{B}$ via complex-disk secant relaxations---give a human-checkable single-cell proof $|\beta_{\mathrm{int}}| < 0.772952 < 1$ (Appendix~\ref{app:cert}) and an adaptive $103$-leaf degree-$5$ tiling of all $768$ physical subcells proving $|\beta_{\mathrm{int}}| < 0.709247$, $\gamma_{\mathrm{int}} > -0.150516$, and $\gamma_{\mathrm{int}} < +0.618096$ across all $H \in \mathcal{A}$.
+\item \emph{Interval-certified continuum lower-bound witnesses (Section~\ref{sec:witnesses}, Theorem~\ref{thm:witnesses} and Corollary~\ref{cor:multid}).} Three explicit $22$-harmonic Dirichlet potentials on $(0,\pi)$ (Appendix~\ref{app:coeffs}), certified directly in the infinite-dimensional continuum via band $LDL^T$ spectral inertia, Schur-complement penalties, and exact high-mode tails with zero truncation premise, establish $\sup_{\mathcal{A}}|\beta_{\mathrm{int}}| > 0.7088996$, $\sup_{\mathcal{A}}\gamma_{\mathrm{int}} > +0.5996681$, and $\inf_{\mathcal{A}}\gamma_{\mathrm{int}} < -0.14998195$, closing $99.88\%$, $95.40\%$, and $99.47\%$ of the classical TLA limit gaps (measured as $1 - (\text{bracket width})/|\text{TLA} - \text{inner}|$).
+\item \emph{Zero-loss full-tensor bounds, solution-phase observables, and off-resonant dispersion (Section~\ref{sec:tensors}, Theorems~\ref{thm:tensor} and~\ref{thm:dispersion} and Corollary~\ref{cor:solution}).} Banach--Kellogg polarization transfers the exact diagonal bounds with constant $1$ to every off-diagonal component $\beta_{ijk}, \gamma_{ijkl}$ even when $\mathbf{B} \neq 0$, yields rigorous universal bounds for $3$D isotropic $\bar{\gamma}$ and electric-field-induced second-harmonic (EFISH) $\boldsymbol{\beta}^{\mathrm{vec}}$, and proves unconditional off-resonant finiteness for dynamic polarizability, Pockels, second-harmonic generation, optical Kerr, and third-harmonic generation below their lowest multi-photon resonances.
+\end{enumerate}
+
+\section{Admissible Gapped Local Schr\"odinger Class and Form-Level TRK Algebra}\label{sec:class}
+
+Work in natural scaled units $\hbar = m_e = e = 1$ with ground-state energy $E_0 = 0$ and spectral gap $E_{10} = 1$. For a system of $N$ particles of mass $m$ in spatial dimension $d$ along a unit direction $\hat{\mathbf{e}} \in S^{d-1}$, define the normalized uncentered dipole coordinate
+\[
+  X_{\mathrm{raw}}(\mathbf{r}_1,\dots,\mathbf{r}_N) := \frac{1}{\sqrt{N}}\sum_{a=1}^N \hat{\mathbf{e}}\cdot\mathbf{r}_a, \qquad
+  \sum_{a=1}^N |\nabla_a X_{\mathrm{raw}}|^2 \equiv 1.
+\]
+Physical units are restored identically by multiplying the dimensionless first hyperpolarizability by $(e\hbar)^3 N^{3/2} m^{-3/2} E_{10}^{-7/2}$, the second hyperpolarizability by $(e\hbar)^4 N^2 m^{-2} E_{10}^{-5}$, and the $n$-th Stark energy coefficient $e_n$ by $E_{10}(e\hbar\sqrt{N/m}\,E_{10}^{-3/2})^n$.
+
+\begin{definition}[Admissible Class $\mathcal{A}$]\label{def:class}
+Let $\mathcal{H}$ be a complex Hilbert space with inner product $\langle\cdot,\cdot\rangle$ conjugate-linear in the first slot, let $H \ge 0$ be a self-adjoint operator with closed quadratic form $\mathfrak{q}_H$ and form domain $\mathcal{Q}(H) = \Dom(H^{1/2})$, and let $X_{\mathrm{raw}}$ be a self-adjoint operator on $\mathcal{H}$ with spectral functional calculus $f(X_{\mathrm{raw}})$. We say $(H, X_{\mathrm{raw}}) \in \mathcal{A}$ if:
+\begin{enumerate}
+\item \emph{(Simple spectral gap.)} $0$ is a simple isolated eigenvalue of $H$ with normalized eigenvector $g \equiv |0\rangle \in \Dom(H)$ ($Hg = 0$, $\|g\| = 1$) and $\inf(\sigma(H)\setminus\{0\}) \ge 1$, so $\mathfrak{q}_H(\phi,\phi) \ge \|Q\phi\|^2$ for all $\phi \in \mathcal{Q}(H)$, where $Q := I - |g\rangle\langle g|$ and $R := H^{-1}Q$ ($0 \preceq R \preceq Q$, $HR = RH = Q$).
+\item \emph{(Local magnetic Ismagilov--Morgan--Simon (IMS) form identity.)} For every bounded smooth real function $f \in C_b^\infty(\mathbb{R};\mathbb{R})$ with bounded first derivative (and hence, for any bounded Lipschitz cutoff $f$ via standard convolution mollifiers $f_\varepsilon = f * \rho_\varepsilon \in C_b^\infty(\mathbb{R};\mathbb{R})$ satisfying $\|f_\varepsilon'\|_\infty \le \|f'\|_{L^\infty(\mathbb{R})}$ everywhere on $\mathbb{R}$, passing to $\varepsilon \to 0$ by form closedness without evaluating $f'$ at points of non-differentiability), $f(X_{\mathrm{raw}})$ preserves $\mathcal{Q}(H)$, and for all $\psi_1,\psi_2 \in \Dom(H)$, all $\eta \in C_b^\infty(\mathbb{R};\mathbb{R})$ with bounded $\eta'$, and all integers $p,q \ge 0$ with $p+q \ge 1$,
+\begin{equation}\label{eq:ims-pq}
+  \mathfrak{q}_H(\eta^p\psi_1, \eta^q\psi_2)
+  = \frac{p}{p+q}\langle \eta^{p+q}\psi_1, H\psi_2\rangle
+  + \frac{q}{p+q}\langle H\psi_1, \eta^{p+q}\psi_2\rangle
+  + \frac{1}{2}pq\langle \eta'\eta^{p-1}\psi_1, \eta'\eta^{q-1}\psi_2\rangle,
+\end{equation}
+where the last term is $0$ when $pq = 0$. In particular, for any such $f$ and $\psi \in \Dom(H)$,
+\begin{equation}\label{eq:ims-diag}
+  \mathfrak{q}_H(f\psi, f\psi) = \Re\langle f^2\psi, H\psi\rangle + \frac{1}{2}\|f'(X_{\mathrm{raw}})\psi\|^2.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Physical realizations lying in $\mathcal{A}$]\label{prop:physical}
+Every KLMN-defined $N$-electron magnetic Schr\"odinger operator $H = \frac{1}{2}\sum_{a=1}^N (-i\nabla_a - \mathbf{A}_a)^2 + V - E_0$ on $\mathcal{H} \subseteq L^2(\Omega;\mathbb{C}^s)$ (covering $\mathbb{R}^{dN}$, cavities with Dirichlet, Neumann, or Robin boundary conditions, fermionic or bosonic symmetry sectors, arbitrary $\mathbf{A}_a \in L^2_{\mathrm{loc}}(\Omega;\mathbb{R}^d)$, KLMN form-bounded Coulomb and singular potentials $V = V_+ - V_-$, and metric quantum graphs with unit tangential dipole slope $|d_s X_{\mathrm{raw}}| = 1$ almost everywhere and compatible local vertex forms) with simple ground state and gap $E_{10} = 1$ belongs to $\mathcal{A}$.
+\end{proposition}
+
+\begin{proof}
+For any $f \in C_b^\infty(\mathbb{R};\mathbb{R})$ with bounded $f'$ and $\phi \in \mathcal{Q}(H)$, the weak Leibniz rule $D_a(f\phi) = f D_a\phi - i f'(X_{\mathrm{raw}}) e_a \phi$ (with $e_a := \nabla_a X_{\mathrm{raw}}$) preserves $\mathcal{Q}(H)$. By Kato's First Representation Theorem for closed semibounded symmetric forms, $\mathfrak{q}_H(\phi,\psi) = \langle \phi, H\psi\rangle$ for every $\phi \in \mathcal{Q}(H)$ and $\psi \in \Dom(H)$, even when $\phi = \eta^{p+q}\psi_1$ does not satisfy natural Robin or Neumann boundary conditions. Every local potential and boundary form pairing $\mathfrak{q}_{\mathrm{loc}}(\eta^p\psi_1, \eta^q\psi_2)$ equals $\frac{p}{p+q}\mathfrak{q}_{\mathrm{loc}}(\eta^{p+q}\psi_1,\psi_2) + \frac{q}{p+q}\mathfrak{q}_{\mathrm{loc}}(\psi_1,\eta^{p+q}\psi_2)$ identically since $\frac{p}{p+q}+\frac{q}{p+q}=1$, requiring no $V\psi_j \in L^2$ assumption. Expanding the kinetic pairings $\langle D_a(\eta^p\psi_1), D_a(\eta^q\psi_2)\rangle$ against $\frac{p}{p+q}\langle D_a(\eta^{p+q}\psi_1), D_a\psi_2\rangle + \frac{q}{p+q}\langle D_a\psi_1, D_a(\eta^{p+q}\psi_2)\rangle$ cancels both $\langle \eta^p D_a\psi_1, \eta^q D_a\psi_2\rangle$ and both first-order cross terms identically even for complex $\psi_1,\psi_2$ and arbitrary $\mathbf{A}_a$. Summing over $a = 1,\dots,N$ with $\sum_a |e_a|^2 \equiv 1$ yields~\eqref{eq:ims-pq} and~\eqref{eq:ims-diag}.
+\end{proof}
+
+\begin{lemma}[Automatic centering without prior moment assumptions]\label{lem:centering}
+For every $(H, X_{\mathrm{raw}}) \in \mathcal{A}$, one has $X_{\mathrm{raw}} g \in \mathcal{H}$, so the centered coordinate $X := X_{\mathrm{raw}} - \langle g, X_{\mathrm{raw}} g\rangle$ is well defined, satisfies $\langle g, X g\rangle = 0$ and $\|X g\|^2 \le \frac{1}{2}$, and obeys~\eqref{eq:ims-pq}--\eqref{eq:ims-diag}.
+\end{lemma}
+
+\begin{proof}
+Let $\chi_B(s) = \sign(s)\min(|s|, B)$. Mollifying $\chi_B$ by smooth $f_\varepsilon = \chi_B * \rho_\varepsilon$ ($\|f_\varepsilon'\|_\infty \le 1$ everywhere on $\mathbb{R}$),~\eqref{eq:ims-diag} and the spectral gap give $\Var_g(f_\varepsilon(X_{\mathrm{raw}})) = \|Q f_\varepsilon(X_{\mathrm{raw}}) g\|^2 \le \frac{1}{2}\|f_\varepsilon'(X_{\mathrm{raw}}) g\|^2 \le \frac{1}{2}$, hence $\Var_g(\chi_B(X_{\mathrm{raw}})) \le \frac{1}{2}$ as $\varepsilon \to 0$. Choosing $M_0 > 0$ so that $\mathbb{P}_g(|X_{\mathrm{raw}}| \le M_0) > \frac{1}{2}$ gives $|\mathbb{E}_g[\chi_B(X_{\mathrm{raw}})]| \le M_0 + 1$ uniformly in $B > M_0$, so $\mathbb{E}_g[\chi_B(X_{\mathrm{raw}})^2] \le \frac{1}{2} + (M_0+1)^2$. Fatou's lemma yields $X_{\mathrm{raw}} g \in \mathcal{H}$, legitimizing centering and giving $\|X g\|^2 = \lim_{B\to\infty}\Var_g(\chi_B(X)) \le \frac{1}{2}$.
+\end{proof}
+
+\begin{theorem}[Universal exponential localization and arbitrary-degree form-level TRK identity]\label{thm:loc-trk}
+Let $\mathcal{W}$ be the linear span of $g$, all finite alternating words in $R$ and $X$ applied to $g$ (including $y_0 := g$, $y_1 := R X g$, $y_k := R Q X y_{k-1}$, $w_k := R^k X g$, and all formal Rayleigh--Schr\"odinger states $u_j$ of Section~\ref{sec:gevrey}), and $y_\omega := (H - \omega)^{-1} Q X g$ ($|\omega| < 1$). For every $(H, X) \in \mathcal{A}$:
+\begin{enumerate}
+\item $e^{\alpha|X|}\psi \in \mathcal{Q}(H)$ for every $\alpha \in (0, \sqrt{2})$ and every finite $R, X$-word $\psi \in \mathcal{W}$ (and $e^{\alpha|X|} y_\omega \in \mathcal{Q}(H)$ for every $\alpha \in (0, \min(\sqrt{2}, \sqrt{2(1-\omega)}))$). In particular, $X^p\psi \in \mathcal{Q}(H)$ for every integer $p \ge 0$ and every $\psi \in \mathcal{W}$.
+\item For all $\psi_1, \psi_2 \in \mathcal{W} \cap \Dom(H)$ and all integers $p, q \ge 0$ with $p+q \ge 1$,
+\begin{equation}\label{eq:trk-form}
+  \mathfrak{q}_H(X^p\psi_1, X^q\psi_2)
+  = \frac{p}{p+q}\langle X^{p+q}\psi_1, H\psi_2\rangle
+  + \frac{q}{p+q}\langle H\psi_1, X^{p+q}\psi_2\rangle
+  + \frac{1}{2}pq\langle X^{p-1}\psi_1, X^{q-1}\psi_2\rangle.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $f_M(s) := e^{\alpha|\chi_M(s)|}$, approximated via smooth mollifiers satisfying $|(f_M * \rho_\varepsilon)'| \le \alpha (f_M * \rho_\varepsilon)$ everywhere on $\mathbb{R}$. For $g$,~\eqref{eq:ims-diag} and the gap yield $(1-\alpha^2/2)\|f_M g\|^2 \le \langle g, f_M g\rangle^2$. Choosing $R_0$ so that $\mathbb{P}_g(|X|>R_0) < \frac{1}{4}(1-\alpha^2/2)$ bounds $\|f_M g\|$ uniformly in $M$; monotone convergence and form closedness give $e^{\alpha|X|} g \in \mathcal{Q}(H)$. For $\psi = R Q \psi_{\mathrm{src}} \in \Dom(H)$ with $e^{\beta|X|}\psi_{\mathrm{src}} \in \mathcal{H}$ for all $\beta < \sqrt{2}$,~\eqref{eq:ims-diag} and the gap give $(1-\alpha^2/2)\|f_M\psi\|^2 \le \|f_M g\|^2\|\psi\|^2 + \|f_M\psi\|\,\|f_M H\psi\|$, uniformly bounded in $M$ since $|X|e^{\alpha|X|} \le C_\varepsilon e^{(\alpha+\varepsilon)|X|}$. For words with leading $X^p$ factors ($\psi = X^p\phi$ where $\phi \in \{g\} \cup \Ran(R) \subset \Dom(H)$ already satisfies $e^{\beta|X|}\phi, e^{\beta|X|}H\phi \in \mathcal{H}$ for all $\beta < \sqrt{2}$), applying~\eqref{eq:ims-diag} directly to $h_M(X)\phi$ with $h_M(s) := \chi_M(s)^p e^{\alpha|\chi_M(s)|}$ bounds $\mathfrak{q}_H(h_M\phi, h_M\phi)$ uniformly in $M$ without requiring $X\phi \in \Dom(H)$, proving $X^p e^{\alpha|X|}\phi \in \mathcal{Q}(H)$ and establishing~(1) by induction (and analogously with $1-\omega-\alpha^2/2 > 0$ for $y_\omega$). Applying~\eqref{eq:ims-pq} to smooth odd cutoffs $\phi_M \in C_b^\infty$ ($\phi_M(s) = s$ on $|s| \le M$, $|\phi_M'| \le 1$) and letting $M \to \infty$ by dominated convergence and form closedness proves~\eqref{eq:trk-form}.
+\end{proof}
+
+\section{All-Order Universal Gevrey-1 Stark Bounds and Matching Robin Sharpness}\label{sec:gevrey}
+
+Consider the formal Rayleigh--Schr\"odinger perturbation expansion of $H - F X$ around the simple ground state $g$ with intermediate normalization $\langle g, u_j\rangle = \delta_{j0}$ ($u_0 = g$):
+\begin{equation}\label{eq:rs-rec}
+  e_j = -\langle X g, u_{j-1}\rangle, \qquad
+  u_j = R\!\left(X u_{j-1} + \sum_{k=1}^j e_k u_{j-k}\right) \qquad (j \ge 1).
+\end{equation}
+In this convention, $e_1 = 0$, $e_2 = -\langle X g, R X g\rangle = -\alpha/2$, $e_3 = -\langle y_1, X y_1\rangle = -3^{-3/4}\beta_{\mathrm{int}}$, and $e_4 = \langle X g, R X g\rangle\|R X g\|^2 - \langle Q X y_1, R Q X y_1\rangle = -\gamma_{\mathrm{int}}$. No analyticity of the perturbed spectrum at $F \neq 0$ is assumed.
+
+\begin{theorem}[Universal all-order Gevrey-$1$ upper bound across $\mathcal{A}$]\label{thm:gevrey}
+For every $(H, X) \in \mathcal{A}$ and every integer $n \ge 2$, the formal Stark energy coefficients are well defined and satisfy
+\begin{equation}\label{eq:gevrey-upper}
+  |e_n| \le (180e)^n n!.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $a_k(v) := \|X^k v\|$ and let $X_B := \phi_B(X)$ denote a smooth odd cutoff ($\phi_B(s) = s$ on $|s| \le B$, $|\phi_B'| \le 1$). Applying~\eqref{eq:ims-diag} and the spectral gap to $X_B^k g$ gives $\|X_B^k g\|^2 \le |\langle g, X_B^k g\rangle|^2 + \frac{k^2}{2}\|X_B^{k-1} g\|^2$. For $k = 1$, $a_1(g) \le 1/\sqrt{2}$; for $k \ge 2$, $|\langle g, X_B^k g\rangle|^2 = |\langle X_B g, X_B^{k-1} g\rangle|^2 \le \frac{1}{2}\|X_B^{k-1} g\|^2$, giving $a_k(g) \le k!$ by induction and monotone convergence. For $y = R v$,~\eqref{eq:ims-diag} adds $\Re\langle X_B^k y, X_B^k Q v\rangle$, yielding via $u^2 \le u b + c^2 \Rightarrow u \le b + c$ that
+\[
+  a_k(R v) \le a_k(v) + 2 k!\|v\| + \frac{k}{\sqrt{2}} a_{k-1}(R v) \qquad (k \ge 1), \qquad a_0(R v) \le \|v\|.
+\]
+Define the Banach scale $A_L(v) := \sup_{k \ge 0} a_k(v)/(L^k k!)$ for $L \ge 2$. Dividing by $L^k k!$ and noting $3/(1 - 1/(2\sqrt{2})) < 5$ gives $A_L(R v) \le 5 A_L(v)$ (verified on finite partial suprema to avoid circularity). For $2 \le L < L' \le 3$, $(k+1)(L/L')^k \le L'/(L'-L)$ yields $A_{L'}(X v) \le \frac{L L'}{L'-L} A_L(v)$. Fix $n \ge 2$ and set $L_j = 2 + j/n$ ($0 \le j \le n$) and $U_j := A_{L_j}(u_j)$ ($U_0 = 1$). Since the $k = 1$ and $k = j$ terms vanish under $R$ and $|e_k| \le \|X g\|\,\|u_{k-1}\| \le U_{k-1}$, we obtain
+\[
+  U_j \le 45 n\,U_{j-1} + 5\sum_{k=2}^{j-1} U_{k-1} U_{j-k} \le 45 n \sum_{a+b=j-1} U_a U_b.
+\]
+By the Catalan recurrence, $U_j \le (45 n)^j C_j \le (180 n)^j$. Hence $|e_n| \le U_{n-1} \le (180 n)^{n-1} \le (180e)^n n!$ via $n^n \le e^n n!$.
+\end{proof}
+
+\begin{theorem}[Matching factorial lower bound on a gapped half-line Robin Hamiltonian]\label{thm:robin}
+On $L^2(0,\infty)$, let $H_{\mathrm{raw}} = -\frac{1}{2}\frac{d^2}{dx^2}$ with Robin boundary condition $\psi'(0) = -\kappa\psi(0)$, $\kappa = \sqrt{2}$, shifted by $+1$ to $H = H_{\mathrm{raw}} + 1$. Then $(H, x) \in \mathcal{A}$ (simple ground state $g(x) = \sqrt{2\kappa}e^{-\kappa x}$ at energy $0$, continuous spectrum $[1,\infty)$, gap $E_{10} = 1$), and its formal Stark coefficients obey
+\begin{equation}\label{eq:robin-lower}
+  |e_n| \ge \left(\frac{1}{8\sqrt{2}}\right)^{\!n} n! \qquad (\forall n \ge 2).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Centering $x$ affects only orders $0$ and $1$. Writing the formal perturbation series of $H_{\mathrm{raw}} + F x$ as $E_{\mathrm{raw}}(F) \sim -1 + \sum_{n \ge 1} a_n F^n$ (so $a_1 = \langle g, x g\rangle = 1/(2\kappa)$ and $a_n = (-1)^n e_n$ for all $n \ge 2$, whence $|a_n| = |e_n|$) and $W = -\psi'/\psi = \kappa + \sum_{n \ge 1}(-1)^{n+1} F^n b_n(x)$ with $b_n(0) = 0$, the exact formal Riccati equation $W' = W^2 + 2E_{\mathrm{raw}} - 2 F x$ gives $b_1(x) = x/\kappa$ and, for $n \ge 2$,
+\[
+  b_n' - 2\kappa b_n = -S_n + 2(-1)^{n+1} a_n, \qquad S_n := \sum_{j=1}^{n-1} b_j b_{n-j}.
+\]
+Polynomial solutions $b_n(x) = \sum_{q=1}^n B_{n,q} x^q$ ($B_{n,n+1} = 0$) satisfy the nonnegative downward recursion $B_{n,q} = ((q+1)B_{n,q+1} + [x^q]S_n)/(2\kappa)$ ($q \ge 1$) and $(-1)^{n+1} a_n = |e_n| = B_{n,1}/2$. By induction, $B_{n,q} \ge 0$ everywhere and $B_{n,n} \ge \kappa^{-n}(2\kappa)^{-(n-1)}$; descending to $q = 1$ yields $|e_n| = |a_n| \ge n!/(2(2\kappa)^{2n-2}\kappa^n) \ge n!/(4\kappa^3)^n = (8\sqrt{2})^{-n} n!$. Formally exponentiating $-\int_0^x W(s)\,ds$ produces a formal power series $\psi(x) = \sqrt{2\kappa}\exp(-\int_0^x W(s)\,ds) = \sum_{j \ge 0} F^j \phi_j(x)$ whose coefficients $\phi_j$ are polynomial-exponential functions in $\Dom(H)$ satisfying $\phi_j'(0) = -\kappa\phi_j(0)$ and all finite moments at every order $j$, matching~\eqref{eq:rs-rec} uniquely upon dividing by the nonzero formal overlap $\langle g, \psi\rangle$. (Direct check: $|e_2| = 1/16$, $|e_3| = 5/(64\sqrt{2})$.)
+\end{proof}
+
+\section{Elementary Zero-SDP Finiteness and Closure of the \texorpdfstring{Negative-$\gamma$}{Negative-gamma} Gap}\label{sec:zero-sdp}
+
+Set $x := X g$, $y := R x$, $u := Q X y$, $v := Q X x$, $m := \|x\|^2$, $t := \langle x, y\rangle$, $l := \|y\|^2$, $s := t + l$, $M_4 := \langle g, X^4 g\rangle$, and $n_3 := \Re\langle y, X^3 g\rangle$. By Theorem~\ref{thm:loc-trk} and the spectral gap, $0 \le l \le t \le m \le \mathfrak{q}_H(x,x) = \frac{1}{2}$, with $t \ge 2m^2$ by Cauchy--Schwarz ($m^2 = \langle H^{1/2} x, R^{1/2} x\rangle^2 \le \frac{1}{2}t$).
+
+\begin{theorem}[Four-line universal finiteness of $\beta_{\mathrm{int}}$ and $\gamma_{\mathrm{int}}$]\label{thm:four-line}
+For every $(H, X) \in \mathcal{A}$,
+\begin{equation}\label{eq:four-line}
+  |\beta_{\mathrm{int}}| \le 3^{3/4}\frac{1+\sqrt{3}}{2\sqrt{2}} \approx 2.202, \qquad
+  -\frac{1}{4} \le \gamma_{\mathrm{int}} \le \left(\frac{1+\sqrt{3}}{2}\right)^{\!2} \approx 1.866.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:trk-form}, $\|v\|^2 \le \mathfrak{q}_H(X^2 g, X^2 g) = 2m \le 1$ and $\|u\|^2 \le \mathfrak{q}_H(X y, X y) = \frac{1}{2}l + \Re\langle X y, X x\rangle = \frac{1}{2}l + t m + \Re\langle u, v\rangle \le \frac{1}{2} + \|u\|$, whence $\|u\| \le (1+\sqrt{3})/2$. Then $|\langle y, X y\rangle| = |\langle y, u\rangle| \le \|y\|\|u\| \le (1+\sqrt{3})/(2\sqrt{2})$, while $0 \le \langle u, R u\rangle \le \|u\|^2$ and $0 \le t l \le 1/4$.
+\end{proof}
+
+\begin{theorem}[Six-line zero-SDP uniform closure of Kuzyk's negative-$\gamma$ limit gap]\label{thm:six-line}
+For every $(H, X) \in \mathcal{A}$, one has $\gamma_{\mathrm{int}} \ge -0.24 > -1/4$.
+\end{theorem}
+
+\begin{proof}
+Let $D(\phi_1,\phi_2) := \mathfrak{q}_H(\phi_1,\phi_2) - \langle Q\phi_1, Q\phi_2\rangle$ be the nonnegative gap form ($D \succeq 0$), and assume $m > 0$ (since $m = 0$ gives $x = 0$ and $\gamma_{\mathrm{int}} = 0$). Using~\eqref{eq:trk-form} with $H g = 0$ and $H y = x$:
+\begin{align*}
+  \Re D(x+y, X^3 g) &= \left(\tfrac{3}{2}m + M_4\right) - (M_4 + n_3) = \tfrac{3}{2}m - n_3, \\
+  D(x+y, x+y) &= \left(\tfrac{1}{2} + 2m + t\right) - (m + 2t + l) = \tfrac{1}{2} + m - s \le 1 - s, \\
+  D(X^3 g, X^3 g) &= \tfrac{9}{2}M_4 - \|Q X^3 g\|^2 \le \tfrac{9}{2}M_4 - \frac{|\langle x, X^3 g\rangle|^2}{\|x\|^2} = \tfrac{9}{2}M_4 - \frac{M_4^2}{m} \le \tfrac{81}{16}m.
+\end{align*}
+By Cauchy--Schwarz for $D \succeq 0$, $|\frac{3}{2}m - n_3| \le \frac{9}{4}\sqrt{m(1-s)}$. Since $t \le \frac{1}{2}$, subtracting $t m \le \frac{1}{2}m$ gives $n_3 - t m \ge m - \frac{9}{4}\sqrt{m(1-s)}$. Testing the variational formula $\langle u, R u\rangle = \sup_{\phi \in \mathcal{Q}(H)} |\langle u, \phi\rangle|^2 / \mathfrak{q}_H(\phi,\phi)$ with $\phi = Q X^2 g$ (which satisfies $\Re\langle u, Q X^2 g\rangle = n_3 - t m$ and $\mathfrak{q}_H(Q X^2 g, Q X^2 g) = 2m$) yields
+\[
+  \langle u, R u\rangle \ge \frac{(n_3 - t m)_+^2}{2m}.
+\]
+If $t l \le 0.24$, then $\gamma_{\mathrm{int}} \ge -t l \ge -0.24$. Otherwise $t l > 0.24$ forces $m \ge t \ge l > 0.48$ and $s = t + l \ge 2\sqrt{0.24} > 0.9797$, whence $n_3 - t m > 0.25$ and $\langle u, R u\rangle > 0.25^2 / (2\cdot 0.5) = 0.0625$, giving $\gamma_{\mathrm{int}} > 0.0625 - 0.25 = -0.1875 > -0.24$.
+\end{proof}
+
+\section{Iterative Parity Gap-Defect Quantum Bootstrap and Rational Dual Bounds}\label{sec:sdp}
+
+\subsection{Complex-Disk Outer Secant Relaxation (Arbitrary Magnetic Fields)}\label{subsec:secant}
+
+For any finite basis $\Phi = (\phi_1,\dots,\phi_n) \subset \mathcal{Q}(H)$, define the Hermitian matrices $G^{\mathbb{C}}_{ab} := \langle\phi_a,\phi_b\rangle$, $E^{\mathbb{C}}_{ab} := \mathfrak{q}_H(\phi_a,\phi_b)$, and ground-overlap vector $\mu_a := \langle\phi_a, g\rangle \in \mathbb{C}$ (first-slot orientation). Then $\bigl(\begin{smallmatrix}1 & \mu^*\\ \mu & G^{\mathbb{C}}\end{smallmatrix}\bigr) \succeq 0$ and the exact gap matrix $D^{\mathbb{C}} := E^{\mathbb{C}} - G^{\mathbb{C}} + \mu\mu^* \succeq 0$ are Hermitian positive semidefinite. Taking real parts preserves positive semidefiniteness ($\Re A = \frac{1}{2}(A+\bar{A}) \succeq 0$), giving $E_R - G_R + \mu_R\mu_R^T + \mu_I\mu_I^T \succeq 0$.
+
+\begin{lemma}[Weighted complex-disk secant]\label{lem:secant}
+Let $S \subseteq \{1,\dots,n\}$ be the active subset where $\mu_a$ is not identically zero, with positive weights $\omega_a > 0$ ($\Omega_S := \sum_{a\in S}\omega_a$), real centers $c_a \in \mathbb{R}$, and complex disk radii $|\mu_a - c_a| \le r_a$ ($a \in S$; $c_a = r_a = 0$ for $a \notin S$). Then
+\begin{equation}\label{eq:secant}
+  \Re(\mu\mu^*) = \mu_R\mu_R^T + \mu_I\mu_I^T
+  \;\preceq\; c\,\mu_R^T + \mu_R\,c^T - c c^T + \Omega_S\diag(r_a^2/\omega_a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\delta := \mu - c$. Since $c \in \mathbb{R}^n$, $\Re(\mu\mu^*) = c\mu_R^T + \mu_R c^T - c c^T + \Re(\delta\delta^*)$. For every $v \in \mathbb{R}^n$, complex Cauchy--Schwarz gives $v^T \Re(\delta\delta^*) v = \bigl|\sum_{a\in S}\sqrt{\omega_a}\,(v_a \delta_a/\sqrt{\omega_a})\bigr|^2 \le \Omega_S \sum_{a\in S} v_a^2 r_a^2 / \omega_a$.
+\end{proof}
+
+Already on the $5$-vector basis $\{g, X g, X^2 g, y, X y\}$ with a single global secant on $(m, t) \in [0, 1/2]^2$, Lemma~\ref{lem:secant} yields an explicit rational $LDL^T$ dual certificate (printed in full in Appendix~\ref{app:cert}) proving $|\beta_{\mathrm{int}}| \le 3^{3/4}\cdot \frac{271269601583}{800000000000} < 0.772952 < 1$ across all $(H, X) \in \mathcal{A}$.
+
+\subsection{Second-Order Dalgarno--Lewis Lifting and Iterative Parity Gap-Defect Hierarchy}\label{subsec:parity}
+
+To tighten all three bounds to near-exact precision, we lift the basis to degree $5$ including the second-order Dalgarno--Lewis state $z := R Q X y$ ($H z = X y - t g$, $\langle g, z\rangle = 0$), so that $\gamma_{\mathrm{int}} = \langle z, X y\rangle - t\|y\|^2 = \mathfrak{q}_H(z,z) - t l$ is exact (eliminating all $R \preceq Q$ relaxation slack):
+\[
+  \Phi_5 = \{g, X g, \dots, X^5 g,\; y, X y, \dots, X^4 y,\; z, X z, \dots, X^3 z\}.
+\]
+At dyadic resolution $G \in \{16, 32, 64\}$, partition $[0, 1/2]^2$ into square cells $(G, i, j) := [i/(2G), (i+1)/(2G)] \times [j/(2G), (j+1)/(2G)]$ ($0 \le j \le i < G$, $(j+1)G > i^2$, half-width $w = 1/(4G)$ and center $(a, c) := ((2i+1)/(4G), (2j+1)/(4G))$). At $G = 64$, the condition $\lfloor i^2/64\rfloor \le j \le i$ enumerates exactly $\sum_{i=0}^{63}(i + 1 - \lfloor i^2/64\rfloor) = 2080 - 1312 = 768$ open subcells tiling $\{0 \le m \le \frac{1}{2},\; 2m^2 \le t \le m\}$ (with parabola boundary points $i^2/64 = j+1$ covered by the adjacent closed cell $j+1$).
+
+On $\Phi_5$, define real-part moment variables $M_k(A, B) := \Re\langle A, X^k B\rangle$ for $A, B \in \{g, y, z\}$, enforcing exact Hankel symmetry $\Re\langle X^p A, X^q B\rangle = M_{p+q}(A, B)$ (valid for complex states because $X$ is self-adjoint), $M_0(g,g) = 1$, $M_1(g,g) = M_0(g,y) = M_0(g,z) = 0$, and $M_1(g,z) = M_1(y,y)$ (since $\langle g, X z\rangle = \langle x, z\rangle = \langle H y, z\rangle = \langle y, H z\rangle = \langle y, X y\rangle$). Let $G_0 = \Re(G^{\mathbb{C}})$ on $\Phi_5$, and introduce a parallel lifted moment matrix $G_1$ representing $\frac{t - c}{w} G_0$ (with $(g, g)$ entry $(t - c)/w$) satisfying Blocks $1$ and $2$: $G_0 + G_1 \succeq 0$ and $G_0 - G_1 \succeq 0$, so every product $t \cdot M$ from $H z = X y - t g$ becomes $c\,M^{(0)} + w\,M^{(1)}$ identically. Block $4$ is the unprojected real energy matrix $E := \Re(E^{\mathbb{C}}) \succeq 0$ on $\Phi_5 \setminus \{g\}$, computed linearly from $(G_0, G_1)$ via~\eqref{eq:trk-form}. Alongside the matrix blocks we include the four nonnegative scalar cuts $m - m_{\mathrm{lo}} \ge 0$, $m_{\mathrm{hi}} - m \ge 0$, $m - t \ge 0$, and $t - 2 m_{\mathrm{lo}} m \ge 0$.
+
+\begin{lemma}[Explicit a priori complex-disk radii on $\Phi_5$]\label{lem:radii}
+For every $(H, X) \in \mathcal{A}$, writing $N_p := \langle g, X^p y\rangle \in \mathbb{C}$ and $K_p := \langle g, X^p z\rangle \in \mathbb{C}$, every ground-state overlap on $\Phi_5$ satisfies:
+\begin{enumerate}
+\item $0 \le M_4 \le \frac{5}{4}$ (center $\frac{5}{8}$, radius $\frac{5}{8}$);
+\item $|m_3| \le \frac{1}{\sqrt{2}} < \frac{3}{4}$ and $|N_2| \le \frac{1}{\sqrt{2}} < \frac{3}{4}$;
+\item $|N_3| \le \frac{1}{4} + \frac{1+\sqrt{3}}{2} < 2$;
+\item $|K_1| \le \frac{1+\sqrt{3}}{2\sqrt{2}} < 1$ and $|K_2| \le \frac{1+\sqrt{3}}{2} < \frac{3}{2}$;
+\item $|\langle g, X^p g\rangle| \le \lfloor p/2\rfloor!\lceil p/2\rceil!$ ($12$ at $p=5$), $|N_p| \le \frac{1}{\sqrt{2}}p! < 2p!$ ($48$ at $p=4$), and $|K_p| \le \frac{1+\sqrt{3}}{2}p! < 2p!$ ($12$ at $p=3$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+From Theorems~\ref{thm:gevrey} and~\ref{thm:four-line}, $\|x\|^2 = m \le \frac{1}{2}$, $\|y\|^2 = l \le t \le m \le \frac{1}{2}$, $\|Q X^2 g\|^2 \le \mathfrak{q}_H(X^2 g, X^2 g) = 2m \le 1$, $\|u\| = \|Q X y\| \le (1+\sqrt{3})/2 < 1.367$, $\|z\| = \|R u\| \le \|u\|$, and $\|X^k g\| \le k!$. Hence: (1) $M_4 = \|X^2 g\|^2 = m^2 + \|Q X^2 g\|^2 \le \frac{5}{4}$; (2) since $\langle g, X g\rangle = \langle g, y\rangle = 0$, $|m_3| = |\langle X g, Q X^2 g\rangle| \le 1/\sqrt{2}$ and $|N_2| = |\langle Q X^2 g, y\rangle| \le 1/\sqrt{2}$; (3) $|N_3| = |\langle X^2 g, X y\rangle| = |m t + \langle Q X^2 g, u\rangle| \le \frac{1}{4} + \frac{1+\sqrt{3}}{2} < 2$; (4) $|K_1| = |\langle y, u\rangle| \le \frac{1+\sqrt{3}}{2\sqrt{2}} < 1$ and $|K_2| = |\langle Q X^2 g, z\rangle| \le \frac{1+\sqrt{3}}{2} < \frac{3}{2}$; (5) $|\langle g, X^p g\rangle| = |\langle X^{\lfloor p/2\rfloor}g, X^{\lceil p/2\rceil}g\rangle| \le \lfloor p/2\rfloor!\lceil p/2\rceil!$, $|N_p| \le \|X^p g\|\|y\|$, and $|K_p| \le \|X^p g\|\|z\|$.
+\end{proof}
+
+Applying Lemma~\ref{lem:secant} with the centers and radii of Lemma~\ref{lem:radii} (and cell boxes on $X^2 g, X y$, weights $\omega = 8$ on $\{X^2 g, X y\}$ and $\omega = 1$ elsewhere) gives an affine overlap majorant $M_{\mathrm{full}} \succeq \Re(\mu\mu^*)$, defining Block~$3$: $E - G_0|_{\Phi_5\setminus\{g\}} + M_{\mathrm{full}} \succeq 0$. For each parity sector $k \in \{2,3,4,5\}$, let $E^{(k)}$ and $G_0^{(k)}$ be the restrictions of $E$ and $G_0$ to that sector's ordered basis; whenever $M_k \succeq \Re(\mu^{(k)}\mu^{(k)*})$ is an affine overlap majorant, the gap-form majorant
+\[
+  U_k := E^{(k)} - G_0^{(k)} + M_k \;\succeq\; D^{(k)} \;\succeq\; 0
+\]
+serves both as linear matrix inequality (LMI) block $k+3$ and as a rigorous affine upper bound on $D(\cdot,\cdot)$ feeding into step $k+1$:
+\begin{itemize}
+\item \emph{Block~$5$ ($U_2$, degree-$2$ even sector $\{X^2 g, X y, z\}$).} With equal weights $\omega = (1,1)$ on $(X^2 g, X y)$ ($\Omega_S = 2$) and $b_2 = (a, c, 0)^T$, Lemma~\ref{lem:secant} gives $M_2 := b_2\mu_R^{(2)T} + \mu_R^{(2)}b_2^T - b_2 b_2^T + 2w^2\diag(1,1,0)$ and $U_2 := E^{(2)} - G_0^{(2)} + M_2 \succeq D^{(2)} \succeq 0$.
+\end{itemize}
+The decisive tightening replaces wide box secants on higher-degree overlaps with exact \emph{iterative parity gap-defect majorants} driven by
+\begin{equation}\label{eq:gap-defect}
+  D(x, x) + D(y, y) = \left(\tfrac{1}{2} - m\right) + (t - l) = \tfrac{1}{2} - t - \|x - y\|^2 \;\le\; \tfrac{1}{2} - t_{\mathrm{lo}}.
+\end{equation}
+Writing $\tilde{\mu}_a := \langle g, \phi_a\rangle = \overline{\mu_a}$, we have $\Re(\tilde{\mu}\tilde{\mu}^*) = \Re(\mu\mu^*) = \mu_R\mu_R^T + \mu_I\mu_I^T$ identically, and by Cauchy--Schwarz on $D \oplus D$, $|D(x, A) + D(B, y)|^2 \le (D(x,x)+D(y,y))(D(A,A)+D(B,B))$ holds equally with $D(y, B)$ in place of $D(B, y)$ (requiring only consistent slot orientation within $A$ and within $B$), so all inequalities below remain exact for complex magnetic-field states $\mathbf{B} \neq 0$:
+\begin{enumerate}
+\item \emph{Block~$6$ ($U_3$, degree-$3$ odd sector $\{x, y, X^3 g, X^2 y, X z\}$).} By the full complex form identity~\eqref{eq:trk-form}, $\mathfrak{q}_H(x, X^2 g) = 0$, $\mathfrak{q}_H(x, X y) = \frac{1}{2}m_3$, and at $(p, q) = (0, 1)$ (directly $\mathfrak{q}_H(y, X y) = \langle H y, X y\rangle = \langle x, X y\rangle = N_2 \in \mathbb{C}$) we have $D(y, X y) = N_2 - \beta_{\mathrm{raw}} \in \mathbb{C}$. Thus all three complex overlaps satisfy exact identities with zero imaginary residual:
+\begin{align*}
+  \langle g, X^3 g\rangle &= -D(x, X^2 g), \qquad
+  \langle g, X^2 y\rangle = -D\!\left(x, \tfrac{1}{2}X^2 g + X y\right), \\
+  \langle g, X z\rangle &= \beta_{\mathrm{raw}} = -D\!\left(x, \tfrac{1}{2}X^2 g + X y\right) - D(y, X y).
+\end{align*}
+For every $v \in \mathbb{R}^5$, setting $A_v := (v_3 + \frac{1}{2}v_4 + \frac{1}{2}v_5)X^2 g + (v_4 + v_5)X y$ and $B_v := v_5 X y$ gives $v^T\tilde{\mu}_{\mathrm{odd}} = -D(x, A_v) - D(y, B_v) \in \mathbb{C}$, hence
+\[
+  v^T\Re(\mu_{\mathrm{odd}}\mu_{\mathrm{odd}}^*)v = |v^T\tilde{\mu}_{\mathrm{odd}}|^2
+  \le \left(\tfrac{1}{2} - t_{\mathrm{lo}}\right)\bigl(U_2(A_v, A_v) + U_2(B_v, B_v)\bigr) =: v^T M_3 v,
+\]
+defining $U_3 := E^{(3)} - G_0^{(3)} + M_3 \succeq D^{(3)} \succeq 0$.
+\item \emph{Block~$7$ ($U_4$, degree-$4$ even sector $\{X^2 g, X y, z, X^4 g, X^3 y, X^2 z\}$, indices $i=1,\dots,6$).}
+\begin{align*}
+  \langle g, X^4 g\rangle - \tfrac{3}{2}m &= -D(x, X^3 g), \qquad
+  \langle g, X^3 y\rangle - \tfrac{3}{2}m = -D(x, X^3 g) - D(X^3 g, y), \\
+  \langle g, X^2 z\rangle - \left(\tfrac{3}{4}m - \tfrac{1}{2}t m\right) &= -D\!\left(x, \tfrac{1}{2}X^3 g + X z\right) - D\!\left(\tfrac{1}{2}X^3 g, y\right).
+\end{align*}
+Expanding around the cell-center anchor $b := (a, c, 0, \frac{3}{2}a, \frac{3}{2}a, \frac{3}{4}a - \frac{1}{2}a c)$ with partial derivatives $d_m := (1, 0, 0, \frac{3}{2}, \frac{3}{2}, \frac{3}{4}-\frac{1}{2}c)$ and $d_t := (0, 1, 0, 0, 0, -\frac{1}{2}a)$ and splitting off the linear variations $(m-a, t-c)$ and bilinear residual $-\frac{1}{2}(t-c)(m-a)$ via weighted Cauchy--Schwarz ($\frac{1}{10}+\frac{1}{10}+\frac{1}{20}+\frac{3}{4}=1$) gives the overlap majorant $M_4$ using $U_3$ with weight $\frac{4}{3}(\frac{1}{2}-t_{\mathrm{lo}})$ plus explicit rational cell padding $10w^2(d_{m,i}d_{m,j} + d_{t,i}d_{t,j}) + 5w^4\delta_{i6}\delta_{j6}$ (together with $b\mu_R^{(4)T} + \mu_R^{(4)}b^T - b b^T$), defining $U_4 := E^{(4)} - G_0^{(4)} + M_4 \succeq D^{(4)} \succeq 0$.
+\item \emph{Block~$8$ ($U_5$, degree-$5$ odd sector $\{X^3 g, X^2 y, X z, X^5 g, X^4 y, X^3 z, x, y\}$, indices $i=1,\dots,8$).} Using $\beta_{\mathrm{raw}} = \langle g, X^2 y\rangle - D(x, z)$ (keeping $x$ in slot $1$ throughout for complex $\mathbf{B} \neq 0$),
+\begin{align*}
+  \langle g, X^5 g\rangle &= -D(x, 2 X^2 g + X^4 g), \qquad
+  \langle g, X^4 y\rangle = -D(x, 2 X^2 g + X^4 g) - D(X^4 g, y), \\
+  \langle g, X^3 z\rangle &= -D\!\left(x, \left(\tfrac{1}{2}+\tfrac{2-c}{3}\right)X^2 g + X y + z + \tfrac{1}{3}X^4 g + X^2 z\right) - D\!\left(\tfrac{1}{3}X^4 g, y\right) - \tfrac{1}{3}(t-c)m_3.
+\end{align*}
+By Lemma~\ref{lem:radii}(2), $|(t-c)m_3/3| \le w/4$, and weighted Cauchy--Schwarz ($\frac{1}{16}+\frac{15}{16}=1$) gives the overlap majorant $M_5$ using $U_4$ with weight $\frac{16}{15}(\frac{1}{2}-t_{\mathrm{lo}})$ plus diagonal padding $w^2\delta_{i6}\delta_{j6}$, defining $U_5 := E^{(5)} - G_0^{(5)} + M_5 \succeq D^{(5)} \succeq 0$.
+\end{enumerate}
+
+\begin{theorem}[Exact rational dual-SDP certificates across all $(H, X) \in \mathcal{A}$]\label{thm:sdp-bounds}
+Over the adaptive $103$-leaf dyadic partition at resolutions $G \in \{16, 32, 64\}$ ($57$ leaves at $G=16$, $10$ at $G=32$, and $36$ at $G=64$; Figure~\ref{fig:sdp-partition}) exhaustively tiling all $768$ physical subcells of $\{0 \le m \le \frac{1}{2},\; 2m^2 \le t \le m\}$, exact rational dual certificates across the eight LMI blocks $(G_0+G_1,\, G_0-G_1,\, \text{full secant},\, E,\, U_2,\, U_3,\, U_4,\, U_5)$---independently verified from scratch in exact rational arithmetic with zero floating-point solver trust across all $2{,}472$ strictly positive-definite $LDL^T$ dual blocks of the $103$ covering leaves ($2{,}808$ blocks across all $117$ archived parent-and-leaf files) via exact affine moment cancellations and nonnegative cut multipliers---establish for every $(H, X) \in \mathcal{A}(d, N, E_{10})$:
+\begin{align}
+  |\beta_{\mathrm{raw}}| &\le \frac{86594664412307456194797979}{278313880780800000000000000}
+  \;\Longrightarrow\;
+  |\beta_{\mathrm{int}}| = 3^{3/4}|\beta_{\mathrm{raw}}| < \frac{709247}{1000000} \; (0.70924651\ldots), \label{eq:sdp-beta}\\
+  \gamma_{\mathrm{int}} &\ge -\frac{22727146088791232273561}{150994944000000000000000} \; (-0.15051594\ldots), \label{eq:sdp-gneg}\\
+  \gamma_{\mathrm{int}} &\le \frac{114682996719186396739870747}{185542587187200000000000000} \; (+0.61809528\ldots), \label{eq:sdp-gpos}
+\end{align}
+where the intrinsic inequality in~\eqref{eq:sdp-beta} is verified purely in rational arithmetic via $27\,\beta_{\mathrm{raw}}^4 < (709247/1000000)^4$. The exact rational dual certificates and independent verifier are deposited in the companion public verification archive.
+\end{theorem}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=axA,
+  width=13.20cm, height=5.55cm,
+  scale only axis,
+  xmin=0, xmax=0.515,
+  ymin=0, ymax=0.515,
+  xtick={0, 0.1, 0.2, 0.3, 0.4, 0.5},
+  ytick={0, 0.1, 0.2, 0.3, 0.4, 0.5},
+  xlabel={Ground dipole variance $m = \|X g\|^2$},
+  ylabel={Half-polarizability $t = \langle X g, R X g\rangle$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={black!8},
+  title={(a) Exact adaptive $103$-leaf dyadic partition of $\{0 \le m \le \frac{1}{2},\; 2m^2 \le t \le m\}$},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.00000,0.00000) rectangle (axis cs:0.03125,0.03125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.03125,0.00000) rectangle (axis cs:0.06250,0.03125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.03125,0.03125) rectangle (axis cs:0.06250,0.06250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.06250,0.00000) rectangle (axis cs:0.09375,0.03125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.06250,0.03125) rectangle (axis cs:0.09375,0.06250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.06250,0.06250) rectangle (axis cs:0.09375,0.09375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.09375,0.00000) rectangle (axis cs:0.12500,0.03125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.09375,0.03125) rectangle (axis cs:0.12500,0.06250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.09375,0.06250) rectangle (axis cs:0.12500,0.09375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.09375,0.09375) rectangle (axis cs:0.12500,0.12500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.12500,0.03125) rectangle (axis cs:0.15625,0.06250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.12500,0.06250) rectangle (axis cs:0.15625,0.09375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.12500,0.09375) rectangle (axis cs:0.15625,0.12500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.12500,0.12500) rectangle (axis cs:0.15625,0.15625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.15625,0.03125) rectangle (axis cs:0.18750,0.06250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.15625,0.06250) rectangle (axis cs:0.18750,0.09375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.15625,0.09375) rectangle (axis cs:0.18750,0.12500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.15625,0.12500) rectangle (axis cs:0.18750,0.15625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.15625,0.15625) rectangle (axis cs:0.18750,0.18750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.18750,0.06250) rectangle (axis cs:0.21875,0.09375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.18750,0.09375) rectangle (axis cs:0.21875,0.12500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.18750,0.12500) rectangle (axis cs:0.21875,0.15625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.18750,0.15625) rectangle (axis cs:0.21875,0.18750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.18750,0.18750) rectangle (axis cs:0.21875,0.21875);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.21875,0.09375) rectangle (axis cs:0.25000,0.12500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.21875,0.12500) rectangle (axis cs:0.25000,0.15625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.21875,0.15625) rectangle (axis cs:0.25000,0.18750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.21875,0.18750) rectangle (axis cs:0.25000,0.21875);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.21875,0.21875) rectangle (axis cs:0.25000,0.25000);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.25000,0.12500) rectangle (axis cs:0.28125,0.15625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.25000,0.15625) rectangle (axis cs:0.28125,0.18750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.25000,0.18750) rectangle (axis cs:0.28125,0.21875);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.25000,0.21875) rectangle (axis cs:0.28125,0.25000);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.25000,0.25000) rectangle (axis cs:0.28125,0.28125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.28125,0.15625) rectangle (axis cs:0.31250,0.18750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.28125,0.18750) rectangle (axis cs:0.31250,0.21875);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.28125,0.21875) rectangle (axis cs:0.31250,0.25000);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.28125,0.25000) rectangle (axis cs:0.31250,0.28125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.28125,0.28125) rectangle (axis cs:0.31250,0.31250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.31250,0.18750) rectangle (axis cs:0.34375,0.21875);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.31250,0.21875) rectangle (axis cs:0.34375,0.25000);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.31250,0.25000) rectangle (axis cs:0.34375,0.28125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.31250,0.31250) rectangle (axis cs:0.34375,0.34375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.21875) rectangle (axis cs:0.37500,0.25000);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.25000) rectangle (axis cs:0.37500,0.28125);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.34375) rectangle (axis cs:0.37500,0.37500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.28125) rectangle (axis cs:0.40625,0.31250);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.34375) rectangle (axis cs:0.40625,0.37500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.37500) rectangle (axis cs:0.40625,0.40625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.40625,0.31250) rectangle (axis cs:0.43750,0.34375);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.40625,0.34375) rectangle (axis cs:0.43750,0.37500);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.40625,0.37500) rectangle (axis cs:0.43750,0.40625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.40625,0.40625) rectangle (axis cs:0.43750,0.43750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.43750,0.37500) rectangle (axis cs:0.46875,0.40625);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.43750,0.40625) rectangle (axis cs:0.46875,0.43750);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.46875,0.43750) rectangle (axis cs:0.50000,0.46875);
+\filldraw[fill=holdsK!18, draw=black!45, line width=0.25pt] (axis cs:0.46875,0.46875) rectangle (axis cs:0.50000,0.50000);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.31250,0.28125) rectangle (axis cs:0.32812,0.29688);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.31250,0.29688) rectangle (axis cs:0.32812,0.31250);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.32812,0.29688) rectangle (axis cs:0.34375,0.31250);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.32812) rectangle (axis cs:0.35938,0.34375);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.28125) rectangle (axis cs:0.37500,0.29688);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.39062,0.31250) rectangle (axis cs:0.40625,0.32812);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.39062,0.32812) rectangle (axis cs:0.40625,0.34375);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.43750,0.43750) rectangle (axis cs:0.45312,0.45312);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.45312,0.43750) rectangle (axis cs:0.46875,0.45312);
+\filldraw[fill=archBlue!22, draw=black!45, line width=0.25pt] (axis cs:0.45312,0.45312) rectangle (axis cs:0.46875,0.46875);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.32812,0.28125) rectangle (axis cs:0.33594,0.28906);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.32812,0.28906) rectangle (axis cs:0.33594,0.29688);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.33594,0.28125) rectangle (axis cs:0.34375,0.28906);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.33594,0.28906) rectangle (axis cs:0.34375,0.29688);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.28125) rectangle (axis cs:0.35156,0.28906);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.28906) rectangle (axis cs:0.35156,0.29688);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.29688) rectangle (axis cs:0.35156,0.30469);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.30469) rectangle (axis cs:0.35156,0.31250);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.31250) rectangle (axis cs:0.35156,0.32031);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.34375,0.32031) rectangle (axis cs:0.35156,0.32812);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35156,0.28125) rectangle (axis cs:0.35938,0.28906);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35156,0.28906) rectangle (axis cs:0.35938,0.29688);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35156,0.29688) rectangle (axis cs:0.35938,0.30469);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35156,0.30469) rectangle (axis cs:0.35938,0.31250);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35156,0.31250) rectangle (axis cs:0.35938,0.32031);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35156,0.32031) rectangle (axis cs:0.35938,0.32812);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.29688) rectangle (axis cs:0.36719,0.30469);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.30469) rectangle (axis cs:0.36719,0.31250);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.31250) rectangle (axis cs:0.36719,0.32031);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.32031) rectangle (axis cs:0.36719,0.32812);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.32812) rectangle (axis cs:0.36719,0.33594);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.35938,0.33594) rectangle (axis cs:0.36719,0.34375);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.36719,0.29688) rectangle (axis cs:0.37500,0.30469);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.36719,0.30469) rectangle (axis cs:0.37500,0.31250);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.36719,0.31250) rectangle (axis cs:0.37500,0.32031);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.36719,0.32031) rectangle (axis cs:0.37500,0.32812);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.36719,0.32812) rectangle (axis cs:0.37500,0.33594);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.36719,0.33594) rectangle (axis cs:0.37500,0.34375);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.31250) rectangle (axis cs:0.38281,0.32031);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.32031) rectangle (axis cs:0.38281,0.32812);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.32812) rectangle (axis cs:0.38281,0.33594);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.37500,0.33594) rectangle (axis cs:0.38281,0.34375);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.38281,0.31250) rectangle (axis cs:0.39062,0.32031);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.38281,0.32031) rectangle (axis cs:0.39062,0.32812);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.38281,0.32812) rectangle (axis cs:0.39062,0.33594);
+\filldraw[fill=archAmber!34, draw=black!45, line width=0.25pt] (axis cs:0.38281,0.33594) rectangle (axis cs:0.39062,0.34375);
+
+  \addplot[black, line width=1.4pt, domain=0:0.5, samples=40] {x};
+  \addplot[failsK, line width=1.4pt, domain=0:0.5, samples=50] {2*x*x};
+
+  \node[font=\scriptsize, anchor=north west, align=left, fill=white, fill opacity=0.95, text opacity=1,
+        draw=black!25, rounded corners=2pt, inner sep=2.2pt] at (axis cs:0.015, 0.495)
+    {\textcolor{holdsK!85!black}{\rule{6pt}{4.5pt}}~$G=16$ ($57$ leaves)\\
+     \textcolor{archBlue!85!black}{\rule{6pt}{4.5pt}}~$G=32$ ($10$ leaves)\\
+     \textcolor{archAmber!90!black}{\rule{6pt}{4.5pt}}~$G=64$ ($36$ leaves)\\
+     \textcolor{black}{\rule{7pt}{1.1pt}}~Upper edge $t = m$\\
+     \textcolor{failsK}{\rule{7pt}{1.1pt}}~Lower parabola $t = 2m^2$};
+
+  \node[font=\scriptsize, text=archAmber!90!black, anchor=west, align=left, fill=white, fill opacity=0.93,
+        text opacity=1, inner sep=1.4pt] at (axis cs:0.255, 0.08)
+    {Adaptive $G=64$ refinement\\[-1pt]clustered around extremal\\[-1pt]$(m,t) \approx (0.36, 0.31)$};
+  \draw[->, >=Latex, archAmber!90!black, line width=0.8pt] (axis cs:0.355, 0.14) -- (axis cs:0.360, 0.278);
+\end{axis}
+
+\begin{axis}[
+  name=axB,
+  at={(axA.below south west)}, anchor=above north west, yshift=-0.42cm,
+  width=13.20cm, height=4.15cm,
+  scale only axis,
+  ybar,
+  bar width=28pt,
+  bar shift=0pt,
+  xmin=0.4, xmax=5.6,
+  ymin=0, ymax=2.55,
+  xtick={1, 2, 3, 4, 5},
+  xticklabels={Zero-SDP\\(Thm.~\ref{thm:four-line}), Classical TLA\\(unproved), 1-cell rational\\(App.~\ref{app:cert}), 103-leaf SDP\\(Thm.~\ref{thm:sdp-bounds}), Inner witness\\(Thm.~\ref{thm:witnesses})},
+  xticklabel style={font=\scriptsize, align=center},
+  ytick={0, 0.5, 1.0, 1.5, 2.0, 2.5},
+  ylabel={Intrinsic $|\beta_{\mathrm{int}}|$},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  ymajorgrids=true, grid style={black!10},
+  title={(b) Progressive tightening of universal ceilings vs.\ classical TLA and inner witness},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \addplot[fill=archSlate!35, draw=archSlate, line width=0.8pt] coordinates {(1, 2.202)};
+  \addplot[fill=failsK!25, draw=failsK, line width=0.8pt] coordinates {(2, 1.000)};
+  \addplot[fill=archAmber!35, draw=archAmber, line width=0.8pt] coordinates {(3, 0.772952)};
+  \addplot[fill=holdsK!50, draw=holdsK!90!black, line width=0.9pt] coordinates {(4, 0.709247)};
+  \addplot[fill=archBlue!45, draw=archBlue, line width=0.9pt] coordinates {(5, 0.7088996)};
+
+  \node[font=\scriptsize\bfseries, text=archSlate!90!black, anchor=south] at (axis cs:1, 2.22) {$2.202$};
+  \node[font=\scriptsize\bfseries, text=failsK!90!black, anchor=south] at (axis cs:2, 1.02) {$1.000$};
+  \node[font=\scriptsize\bfseries, text=archAmber!90!black, anchor=south] at (axis cs:3, 0.79) {$0.7730$};
+  \node[font=\scriptsize\bfseries, text=holdsK!90!black, anchor=south] at (axis cs:4, 0.73) {$0.70925$};
+  \node[font=\scriptsize\bfseries, text=archBlue!90!black, anchor=south] at (axis cs:5, 0.73) {$0.7088996$};
+
+  \node[font=\scriptsize, text=holdsK!90!black, align=center, fill=white, fill opacity=0.94, text opacity=1,
+        draw=holdsK!40, rounded corners=2pt, inner sep=2pt] at (axis cs:4.15, 1.85)
+    {Two-sided bracket width\\$0.000347$ ($0.049\%$ relative)};
+  \draw[->, >=Latex, holdsK!90!black, line width=0.75pt] (axis cs:4.45, 1.48) -- (axis cs:4.50, 0.88);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Adaptive $103$-leaf Resolvent--TRK SDP partition and monotonic tightening of universal bounds (Theorem~\ref{thm:sdp-bounds}).}
+(a)~Exact covering of the physical $(m, t)$ region $\{0 \le m \le \frac{1}{2},\; 2m^2 \le t \le m\}$ by $57$ leaves at $G=16$, $10$ at $G=32$, and $36$ at $G=64$ (tiling all $768$ fine subcells), with adaptive refinement concentrated around the extremal $\beta_{\mathrm{int}}$ region $(m, t) \approx (0.36, 0.31)$.
+(b)~Progressive tightening of certified universal ceilings on $|\beta_{\mathrm{int}}|$ from the four-line zero-SDP bound ($2.202$) through the human-checkable single-cell rational certificate ($0.772952 < 1$) to the $103$-leaf degree-$5$ certificate ($0.709247$), bracketing the continuum Dirichlet witness ($0.7088996$) to within $0.049\%$.}
+\label{fig:sdp-partition}
+\end{figure}
+
+\section{Interval-Certified Continuum Lower-Bound Witnesses}\label{sec:witnesses}
+
+To certify the tightness of Theorem~\ref{thm:sdp-bounds} from inside the physical class $\mathcal{A}$ without any discretization or basis-truncation premise, we constructed three explicit $22$-harmonic cosine potentials $V(x) = \sum_{k=1}^{22} c_k \cos(k x)$ on the Dirichlet interval $(0, \pi)$ via differentiable Schr\"odinger optimization and certified all three directly in the infinite-dimensional continuum using outward-rounded arbitrary-precision interval arithmetic.
+
+\subsection{Rigorous Continuum Spectral and Resolvent Enclosure Method}\label{subsec:enclosure}
+
+In the orthonormal Dirichlet sine basis $\varphi_j(x) = \sqrt{2/\pi}\sin(j x)$ ($j \ge 1$) of $L^2(0, \pi)$ with $H = -\frac{1}{2}\frac{d^2}{dx^2} + V(x)$ and $U := \sum_{k=1}^{22} |c_k|$, the kinetic operator $T$ is diagonal with entries $j^2/2$ and $V$ is $b$-banded ($b = 22$) with entries $(c_{|i-j|} - c_{i+j})/2$ ($c_0 = 0$).
+\begin{enumerate}
+\item \emph{Exact continuum spectral enclosure ($E_0, E_1, \Delta = E_1 - E_0$).} Let $P_M$ project onto the first $M = 80$ sine modes and $A := P_M H P_M$. At any lower test point $h$ with $d := (M+1)^2/2 - U - h > 0$, the omitted tail block of $H - h$ satisfies $(I - P_M)(H - h)(I - P_M) \succeq d(I - P_M)$ and the off-diagonal coupling has norm at most $U$ supported solely on the last $b$ coordinates of $P_M$ (projection $J$). Hence the exact Schur complement on $P_M$ is bounded below by $A - h - (U^2/d) J$. Certifying by interval band $LDL^T$ pivot signs that $A - h - (U^2/d) J$ has $k$ negative eigenvalues (and no zero eigenvalue) proves $H$ has at most $k$ eigenvalues $\le h$; certifying that $A - r$ has $k+1$ negative eigenvalues proves by min-max that $H$ has at least $k+1$ eigenvalues $< r$. This encloses $E_0$, $E_1$, and $\Delta = E_1 - E_0$ rigorously to within $\pm 6.4\times 10^{-10}$.
+\item \emph{Exact continuum tail and projection error bounds.} Projecting onto $n = 512$ modes ($P = P_{512}$), every high-mode vector $h \in (I - P)\mathcal{H}$ satisfies $R h = [Q - R(V - E_0)] T^{-1} h$, hence $\|R h\| \le L\|h\|$ with $L := 2[1 + (U + |E_0|)/\Delta]/(n+1)^2$. For any $n$-mode vector $v$, $\|(I - P) H v\| \le U\|v_{\mathrm{last}}\|$ (the last $b$ entries of $v$), and using the exact sine-basis matrix elements of $x - \pi/2$ (vanishing on equal parity and equal to $-\frac{2}{\pi}[(i-j)^{-2} - (i+j)^{-2}]$ on opposite parity),
+\[
+  \|(I - P)(x - \pi/2 - a)v\| \le B(v) := \frac{8}{\pi\sqrt{5n^5}}\sum_{j=1}^n \frac{j|v_j|}{[1 - (j/(n+1))^2]^2}.
+\]
+Given finite trial vectors $G, Y, Z \in P\mathcal{H}$ for $g$ (phase-aligned so $\langle G, g\rangle \ge 0$), $y = R W g$, and $z = R W y$ ($W := x - \pi/2 - a$, $K := \pi/2 + |a|$, true centered multiplier $W^* := W - \langle g, W g\rangle$), the continuum residuals $r_0 = (H - E_0)G$, $r_1 = (H - E_0)Y - W G$, and $r_2 = (H - E_0)Z - W Y + t_0 G$ yield $D_i := \|P r_i\|/\Delta + L\|(I - P)r_i\|$. Under the guard condition $D_0 \le \|G\|$ (which holds by eight orders of magnitude for all three $512$-mode witnesses, ensuring $\|Q G\| \le D_0 \le \|G\|$ so $\|G\| - \sqrt{\|G\|^2 - \|Q G\|^2} \le D_0$), evaluating a two-sided interval enclosure of $\|G\| = \sqrt{\sum_j G_j^2}$ directly before taking $|\|G\| - 1|$ (valid both above and below $1$) gives the continuum norm bounds
+\begin{align*}
+  \delta_g &= \big|\|G\| - 1\big| + 2 D_0, \qquad
+  \delta_m = |\langle G, W G\rangle| + K(1 + \|G\|)\delta_g, \\
+  \delta_y &= D_1 + K\delta_g/\Delta + |\langle G, Y\rangle| + \delta_g\|Y\|, \\
+  \delta_z &= D_2 + (K\delta_y + |t_0|\delta_g)/\Delta + |\langle G, Z\rangle| + \delta_g\|Z\|,
+\end{align*}
+with true centered second-response shift $\|z - z^*\| \le \delta_m\|y\|/\Delta$ ($z^* = R W^* y$). Setting $Y_b := \|Y\| + \delta_y$, the continuum errors on $t = \langle g, W^* y\rangle = \langle g, W y\rangle$ and $l = \|y\|^2$ are bounded by $\varepsilon_t := K(\delta_y + \delta_g\|Y\|)$ and $\varepsilon_l := (Y_b + \|Y\|)\delta_y$, while the continuum errors on $\langle y, W^* y\rangle$ and $\langle y, W^* z^*\rangle$ are bounded by $\varepsilon_{yy} := K(Y_b + \|Y\|)\delta_y + \delta_m Y_b^2$ and $\varepsilon_{yz} := K(Y_b\delta_z + \delta_y\|Z\|) + \delta_m Y_b(\|Z\| + \delta_z) + (K + \delta_m) Y_b^2 \delta_m / \Delta$.
+\item \emph{Final interval gap-rescaling and trial construction.} Every expression containing $\Delta$ in $L, D_i, \delta_y, \delta_z$, and $\varepsilon_{yz}$ divides by the certified interval enclosure $\Delta \in [\Delta_{\mathrm{lo}}, \Delta_{\mathrm{hi}}]$ and is propagated directly through outward-rounded interval arithmetic. Forming the certified intervals $t \in \langle G, W Y\rangle \pm \varepsilon_t$, $l \in \|Y\|^2 \pm \varepsilon_l$, $\langle y, W^* y\rangle \in \langle Y, W Y\rangle \pm \varepsilon_{yy}$, and $\langle y, W^* z^*\rangle \in \langle Y, W Z\rangle \pm \varepsilon_{yz}$, we evaluate the gap-rescaled intrinsic observables directly in outward-rounded interval arithmetic:
+\[
+  \beta_{\mathrm{int}} = 3^{3/4}\,\Delta^{7/2}\,\langle y, W^* y\rangle, \qquad
+  \gamma_{\mathrm{int}} = \Delta^5\bigl(\langle y, W^* z^*\rangle - t\,l\bigr),
+\]
+enclosing both the product error on $t l$ and the propagation of $[\Delta_{\mathrm{lo}}, \Delta_{\mathrm{hi}}]$ into $\Delta^{7/2}$ and $\Delta^5$. Given any coefficient vector $(c_1,\dots,c_{22})$ from Appendix~\ref{app:coeffs}, matching trial vectors are constructed from scratch by solving the $P_{80}$ banded eigenproblem for $(E_0, E_1)$ (testing $h_k, r_k = \hat{E}_k \mp 10^{-10}$) and the $P_{512}$ banded eigenproblem for the unit ground eigenvector $G$, setting $a := \langle G, (x - \pi/2)G\rangle$, and solving the bordered linear systems for $Y$ and $Z$ orthogonal to $G$ (with $t_0 := \langle G, W Y\rangle$); the exact $512$-mode trial vectors are also deposited in the companion verification archive.
+\end{enumerate}
+
+\begin{theorem}[Certified continuum lower-bound witnesses]\label{thm:witnesses}
+Evaluating the outward-rounded continuum enclosures above on three explicit $22$-harmonic Dirichlet potentials on $(0, \pi)$ (Figure~\ref{fig:witnesses}; exact rational cosine coefficients $c_1,\dots,c_{22}$ tabulated in Appendix~\ref{app:coeffs}) certifies:
+\begin{enumerate}
+\item \emph{First-hyperpolarizability witness:} $\Delta \in [7.168826148 \pm 2.55\times 10^{-10}]$, $\beta_{\mathrm{int}} \in [0.7088997 \pm 5.35\times 10^{-8}]$ ($\gamma_{\mathrm{int}} \in [0.345417 \pm 5.37\times 10^{-7}]$), proving $\sup_{\mathcal{A}}|\beta_{\mathrm{int}}| > 0.7088996$;
+\item \emph{Positive second-hyperpolarizability witness:} $\Delta \in [10.935813850 \pm 6.32\times 10^{-10}]$, $\gamma_{\mathrm{int}} \in [+0.5996682 \pm 6.49\times 10^{-8}]$ ($|\beta_{\mathrm{int}}| \le 2.90\times 10^{-8}$), proving $\sup_{\mathcal{A}}\gamma_{\mathrm{int}} > +0.5996681$;
+\item \emph{Negative second-hyperpolarizability witness:} $\Delta \in [1.378481238 \pm 6.27\times 10^{-10}]$, $\gamma_{\mathrm{int}} \in [-0.14998196 \pm 5.40\times 10^{-9}] = [-0.14998196540, -0.14998195460]$ ($|\beta_{\mathrm{int}}| \le 3.22\times 10^{-9}$; clearing $-0.14998195$ by $4.60\times 10^{-9}$ at printed rounding, and by $9.915\times 10^{-9}$ at full internal precision with upper endpoint $-0.149981959915$), proving $\inf_{\mathcal{A}}\gamma_{\mathrm{int}} < -0.14998195$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=axA,
+  width=13.20cm, height=4.85cm,
+  scale only axis,
+  xmin=0, xmax=1.0,
+  ymin=-2.6, ymax=12.6,
+  xtick={0, 0.25, 0.5, 0.75, 1.0},
+  xticklabels={$0$, $\pi/4$, $\pi/2$, $3\pi/4$, $\pi$},
+  ytick={-2, 0, 2, 4, 6, 8, 10, 12},
+  xlabel={Position $x$ on $(0, \pi)$},
+  ylabel={Rescaled potential $(V(x)-E_0)/\Delta$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={black!10},
+  legend style={font=\scriptsize, at={(0.50,0.97)}, anchor=north, fill=white, fill opacity=0.96,
+                draw=black!25, rounded corners=2pt, inner sep=1.8pt, cells={anchor=west}},
+  title={(a) Certified $22$-harmonic Dirichlet witness potentials $(V(x)-E_0)/\Delta$},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \addplot[holdsK, line width=1.65pt]
+    coordinates {(0.0000,0.9539) (0.0125,0.7698) (0.0250,0.2705) (0.0375,-0.4035) (0.0500,-1.0710) (0.0625,-1.5686) (0.0750,-1.7986) (0.0875,-1.7502) (0.1000,-1.4893) (0.1125,-1.1231) (0.1250,-0.7577) (0.1375,-0.4644) (0.1500,-0.2663) (0.1625,-0.1473) (0.1750,-0.0728) (0.1875,-0.0129) (0.2000,0.0458) (0.2125,0.1002) (0.2250,0.1407) (0.2375,0.1629) (0.2500,0.1723) (0.2625,0.1820) (0.2750,0.2035) (0.2875,0.2400) (0.3000,0.2855) (0.3125,0.3298) (0.3250,0.3672) (0.3375,0.4012) (0.3500,0.4424) (0.3625,0.5008) (0.3750,0.5780) (0.3875,0.6652) (0.4000,0.7488) (0.4125,0.8204) (0.4250,0.8845) (0.4375,0.9567) (0.4500,1.0536) (0.4625,1.1792) (0.4750,1.3195) (0.4875,1.4495) (0.5000,1.5508) (0.5125,1.6297) (0.5250,1.7211) (0.5375,1.8726) (0.5500,2.1138) (0.5625,2.4282) (0.5750,2.7461) (0.5875,2.9690) (0.6000,3.0163) (0.6125,2.8715) (0.6250,2.6002) (0.6375,2.3266) (0.6500,2.1748) (0.6625,2.2052) (0.6750,2.3788) (0.6875,2.5730) (0.7000,2.6421) (0.7125,2.4926) (0.7250,2.1349) (0.7375,1.6808) (0.7500,1.2906) (0.7625,1.0958) (0.7750,1.1404) (0.7875,1.3690) (0.8000,1.6670) (0.8125,1.9256) (0.8250,2.0951) (0.8375,2.1956) (0.8500,2.2860) (0.8625,2.4112) (0.8750,2.5651) (0.8875,2.6915) (0.9000,2.7215) (0.9125,2.6228) (0.9250,2.4280) (0.9375,2.2221) (0.9500,2.0958) (0.9625,2.0942) (0.9750,2.1910) (0.9875,2.3062) (1.0000,2.3563)};
+  \addlegendentry{Asymmetric $\beta_{\mathrm{int}} > 0.7088996$ witness ($\Delta \approx 7.17$)}
+
+  \addplot[archBlue, densely dashed, line width=1.55pt]
+    coordinates {(0.0000,1.5115) (0.0125,1.4804) (0.0250,1.4171) (0.0375,1.3887) (0.0500,1.4485) (0.0625,1.5927) (0.0750,1.7547) (0.0875,1.8433) (0.1000,1.7999) (0.1125,1.6350) (0.1250,1.4217) (0.1375,1.2490) (0.1500,1.1677) (0.1625,1.1639) (0.1750,1.1758) (0.1875,1.1404) (0.2000,1.0365) (0.2125,0.8956) (0.2250,0.7752) (0.2375,0.7166) (0.2500,0.7166) (0.2625,0.7350) (0.2750,0.7273) (0.2875,0.6798) (0.3000,0.6186) (0.3125,0.5875) (0.3250,0.6121) (0.3375,0.6792) (0.3500,0.7472) (0.3625,0.7803) (0.3750,0.7789) (0.3875,0.7792) (0.4000,0.8172) (0.4125,0.8830) (0.4250,0.9000) (0.4375,0.7547) (0.4500,0.3659) (0.4625,-0.2455) (0.4750,-0.9352) (0.4875,-1.4833) (0.5000,-1.6923) (0.5125,-1.4833) (0.5250,-0.9352) (0.5375,-0.2455) (0.5500,0.3659) (0.5625,0.7547) (0.5750,0.9000) (0.5875,0.8830) (0.6000,0.8172) (0.6125,0.7792) (0.6250,0.7789) (0.6375,0.7803) (0.6500,0.7472) (0.6625,0.6792) (0.6750,0.6121) (0.6875,0.5875) (0.7000,0.6186) (0.7125,0.6798) (0.7250,0.7273) (0.7375,0.7350) (0.7500,0.7166) (0.7625,0.7166) (0.7750,0.7752) (0.7875,0.8956) (0.8000,1.0365) (0.8125,1.1404) (0.8250,1.1758) (0.8375,1.1639) (0.8500,1.1677) (0.8625,1.2490) (0.8750,1.4217) (0.8875,1.6350) (0.9000,1.7999) (0.9125,1.8433) (0.9250,1.7547) (0.9375,1.5927) (0.9500,1.4485) (0.9625,1.3887) (0.9750,1.4171) (0.9875,1.4804) (1.0000,1.5115)};
+  \addlegendentry{Symmetric $\gamma_{\mathrm{int}} > +0.5996681$ witness ($\Delta \approx 10.94$)}
+
+  \addplot[failsK, densely dashdotted, line width=1.55pt]
+    coordinates {(0.0000,-1.6735) (0.0125,-0.7467) (0.0250,1.7467) (0.0375,5.0436) (0.0500,8.1628) (0.0625,10.2263) (0.0750,10.7288) (0.0875,9.6607) (0.1000,7.4532) (0.1125,4.7805) (0.1250,2.3058) (0.1375,0.4734) (0.1500,-0.5847) (0.1625,-1.0087) (0.1750,-1.0794) (0.1875,-1.0663) (0.2000,-1.1226) (0.2125,-1.2621) (0.2250,-1.4086) (0.2375,-1.4737) (0.2500,-1.4186) (0.2625,-1.2695) (0.2750,-1.0906) (0.2875,-0.9400) (0.3000,-0.8385) (0.3125,-0.7676) (0.3250,-0.6929) (0.3375,-0.5925) (0.3500,-0.4706) (0.3625,-0.3516) (0.3750,-0.2594) (0.3875,-0.2008) (0.4000,-0.1625) (0.4125,-0.1235) (0.4250,-0.0714) (0.4375,-0.0115) (0.4500,0.0391) (0.4625,0.0652) (0.4750,0.0655) (0.4875,0.0537) (0.5000,0.0471) (0.5125,0.0537) (0.5250,0.0655) (0.5375,0.0652) (0.5500,0.0391) (0.5625,-0.0115) (0.5750,-0.0714) (0.5875,-0.1235) (0.6000,-0.1625) (0.6125,-0.2008) (0.6250,-0.2594) (0.6375,-0.3516) (0.6500,-0.4706) (0.6625,-0.5925) (0.6750,-0.6929) (0.6875,-0.7676) (0.7000,-0.8385) (0.7125,-0.9400) (0.7250,-1.0906) (0.7375,-1.2695) (0.7500,-1.4186) (0.7625,-1.4737) (0.7750,-1.4086) (0.7875,-1.2621) (0.8000,-1.1226) (0.8125,-1.0663) (0.8250,-1.0794) (0.8375,-1.0087) (0.8500,-0.5847) (0.8625,0.4734) (0.8750,2.3058) (0.8875,4.7805) (0.9000,7.4532) (0.9125,9.6607) (0.9250,10.7288) (0.9375,10.2263) (0.9500,8.1628) (0.9625,5.0436) (0.9750,1.7467) (0.9875,-0.7467) (1.0000,-1.6735)};
+  \addlegendentry{Symmetric $\gamma_{\mathrm{int}} < -0.14998195$ witness ($\Delta \approx 1.38$)}
+
+  \addplot[black!45, dotted, line width=0.9pt] coordinates {(0,0) (1,0)};
+\end{axis}
+
+\begin{axis}[
+  name=axB,
+  at={(axA.below south west)}, anchor=above north west, yshift=-0.42cm,
+  width=13.20cm, height=4.45cm,
+  scale only axis,
+  xmin=0, xmax=1.0,
+  ymin=0, ymax=3.15,
+  xtick={0, 0.25, 0.5, 0.75, 1.0},
+  xticklabels={$0$, $\pi/4$, $\pi/2$, $3\pi/4$, $\pi$},
+  ytick={0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0},
+  xlabel={Position $x$ on $(0, \pi)$},
+  ylabel={Ground-state density $\rho(x) = g(x)^2$},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={black!10},
+  title={(b) Certified ground-state densities $\rho(x) = g(x)^2$ ($\int_0^\pi \rho(x)\,dx = 1$)},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \addplot[holdsK, line width=1.65pt]
+    coordinates {(0.0000,0.0000) (0.0125,0.0476) (0.0250,0.1934) (0.0375,0.4399) (0.0500,0.7749) (0.0625,1.1585) (0.0750,1.5264) (0.0875,1.8123) (0.1000,1.9758) (0.1125,2.0141) (0.1250,1.9532) (0.1375,1.8288) (0.1500,1.6717) (0.1625,1.5023) (0.1750,1.3325) (0.1875,1.1687) (0.2000,1.0151) (0.2125,0.8741) (0.2250,0.7471) (0.2375,0.6344) (0.2500,0.5350) (0.2625,0.4478) (0.2750,0.3716) (0.2875,0.3056) (0.3000,0.2489) (0.3125,0.2009) (0.3250,0.1606) (0.3375,0.1271) (0.3500,0.0995) (0.3625,0.0770) (0.3750,0.0589) (0.3875,0.0444) (0.4000,0.0332) (0.4125,0.0245) (0.4250,0.0178) (0.4375,0.0128) (0.4500,0.0091) (0.4625,0.0064) (0.4750,0.0044) (0.4875,0.0030) (0.5000,0.0020) (0.5125,0.0013) (0.5250,0.0009) (0.5375,0.0006) (0.5500,0.0004) (0.5625,0.0002) (0.5750,0.0001) (0.5875,0.0001) (0.6000,0.0000) (0.6125,0.0000) (0.6250,0.0000) (0.6375,0.0000) (0.6500,0.0000) (0.6625,0.0000) (0.6750,0.0000) (0.6875,0.0000) (0.7000,0.0000) (0.7125,0.0000) (0.7250,0.0000) (0.7375,0.0000) (0.7500,0.0000) (0.7625,0.0000) (0.7750,0.0000) (0.7875,0.0000) (0.8000,0.0000) (0.8125,0.0000) (0.8250,0.0000) (0.8375,0.0000) (0.8500,0.0000) (0.8625,0.0000) (0.8750,0.0000) (0.8875,0.0000) (0.9000,0.0000) (0.9125,0.0000) (0.9250,0.0000) (0.9375,0.0000) (0.9500,0.0000) (0.9625,0.0000) (0.9750,0.0000) (0.9875,0.0000) (1.0000,0.0000)};
+
+  \addplot[archBlue, densely dashed, line width=1.55pt]
+    coordinates {(0.0000,0.0000) (0.0125,0.0000) (0.0250,0.0000) (0.0375,0.0000) (0.0500,0.0000) (0.0625,0.0000) (0.0750,0.0000) (0.0875,0.0000) (0.1000,0.0001) (0.1125,0.0001) (0.1250,0.0001) (0.1375,0.0002) (0.1500,0.0003) (0.1625,0.0005) (0.1750,0.0008) (0.1875,0.0012) (0.2000,0.0018) (0.2125,0.0027) (0.2250,0.0039) (0.2375,0.0056) (0.2500,0.0080) (0.2625,0.0112) (0.2750,0.0156) (0.2875,0.0217) (0.3000,0.0298) (0.3125,0.0407) (0.3250,0.0552) (0.3375,0.0746) (0.3500,0.1008) (0.3625,0.1368) (0.3750,0.1865) (0.3875,0.2554) (0.4000,0.3507) (0.4125,0.4836) (0.4250,0.6714) (0.4375,0.9368) (0.4500,1.3000) (0.4625,1.7563) (0.4750,2.2452) (0.4875,2.6388) (0.5000,2.7919) (0.5125,2.6388) (0.5250,2.2452) (0.5375,1.7563) (0.5500,1.3000) (0.5625,0.9368) (0.5750,0.6714) (0.5875,0.4836) (0.6000,0.3507) (0.6125,0.2554) (0.6250,0.1865) (0.6375,0.1368) (0.6500,0.1008) (0.6625,0.0746) (0.6750,0.0552) (0.6875,0.0407) (0.7000,0.0298) (0.7125,0.0217) (0.7250,0.0156) (0.7375,0.0112) (0.7500,0.0080) (0.7625,0.0056) (0.7750,0.0039) (0.7875,0.0027) (0.8000,0.0018) (0.8125,0.0012) (0.8250,0.0008) (0.8375,0.0005) (0.8500,0.0003) (0.8625,0.0002) (0.8750,0.0001) (0.8875,0.0001) (0.9000,0.0001) (0.9125,0.0000) (0.9250,0.0000) (0.9375,0.0000) (0.9500,0.0000) (0.9625,0.0000) (0.9750,0.0000) (0.9875,0.0000) (1.0000,0.0000)};
+
+  \addplot[failsK, densely dashdotted, line width=1.55pt]
+    coordinates {(0.0000,0.0000) (0.0125,0.0002) (0.0250,0.0010) (0.0375,0.0022) (0.0500,0.0041) (0.0625,0.0069) (0.0750,0.0112) (0.0875,0.0179) (0.1000,0.0278) (0.1125,0.0420) (0.1250,0.0611) (0.1375,0.0852) (0.1500,0.1137) (0.1625,0.1457) (0.1750,0.1804) (0.1875,0.2169) (0.2000,0.2547) (0.2125,0.2928) (0.2250,0.3303) (0.2375,0.3658) (0.2500,0.3985) (0.2625,0.4275) (0.2750,0.4528) (0.2875,0.4745) (0.3000,0.4929) (0.3125,0.5080) (0.3250,0.5200) (0.3375,0.5291) (0.3500,0.5355) (0.3625,0.5398) (0.3750,0.5426) (0.3875,0.5441) (0.4000,0.5447) (0.4125,0.5445) (0.4250,0.5438) (0.4375,0.5427) (0.4500,0.5416) (0.4625,0.5406) (0.4750,0.5400) (0.4875,0.5396) (0.5000,0.5395) (0.5125,0.5396) (0.5250,0.5400) (0.5375,0.5406) (0.5500,0.5416) (0.5625,0.5427) (0.5750,0.5438) (0.5875,0.5445) (0.6000,0.5447) (0.6125,0.5441) (0.6250,0.5426) (0.6375,0.5398) (0.6500,0.5355) (0.6625,0.5291) (0.6750,0.5200) (0.6875,0.5080) (0.7000,0.4929) (0.7125,0.4745) (0.7250,0.4528) (0.7375,0.4275) (0.7500,0.3985) (0.7625,0.3658) (0.7750,0.3303) (0.7875,0.2928) (0.8000,0.2547) (0.8125,0.2169) (0.8250,0.1804) (0.8375,0.1457) (0.8500,0.1137) (0.8625,0.0852) (0.8750,0.0611) (0.8875,0.0420) (0.9000,0.0278) (0.9125,0.0179) (0.9250,0.0112) (0.9375,0.0069) (0.9500,0.0041) (0.9625,0.0022) (0.9750,0.0010) (0.9875,0.0002) (1.0000,0.0000)};
+
+  \node[font=\scriptsize, text=holdsK!90!black, anchor=west, align=left, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:0.175, 2.30) {$\beta_{\mathrm{int}}$ witness\\[-1pt](asymmetric peak)};
+  \draw[->, >=Latex, holdsK!90!black, line width=0.75pt] (axis cs:0.170, 2.24) -- (axis cs:0.125, 2.02);
+
+  \node[font=\scriptsize, text=archBlue!90!black, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:0.595, 2.65) {$\gamma_{\mathrm{int}}^+$ witness (sharp central well)};
+  \draw[->, >=Latex, archBlue!90!black, line width=0.75pt] (axis cs:0.590, 2.68) -- (axis cs:0.520, 2.75);
+
+  \node[font=\scriptsize, text=failsK!90!black, anchor=east, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:0.975, 1.35) {$\gamma_{\mathrm{int}}^-$ witness (broad flat plateau)};
+  \draw[->, >=Latex, failsK!90!black, line width=0.75pt] (axis cs:0.74, 1.20) -- (axis cs:0.67, 0.56);
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Interval-certified continuum $22$-harmonic Dirichlet witnesses on $(0, \pi)$ (Theorem~\ref{thm:witnesses} and Appendix~\ref{app:coeffs}).}
+(a)~Gap-rescaled potentials $(V(x)-E_0)/\Delta$ for the asymmetric first-hyperpolarizability witness ($\beta_{\mathrm{int}} > 0.7088996$), the symmetric deep-well positive-$\gamma$ witness ($\gamma_{\mathrm{int}} > +0.5996681$), and the symmetric edge-confined flat-floor negative-$\gamma$ witness ($\gamma_{\mathrm{int}} < -0.14998195$).
+(b)~Corresponding certified continuum ground-state probability densities $\rho(x) = g(x)^2$, showing the sharply skewed charge-transfer peak for $\beta_{\mathrm{int}}$, narrow central localization for $\gamma_{\mathrm{int}}^+$, and box-like flat density for $\gamma_{\mathrm{int}}^-$.}
+\label{fig:witnesses}
+\end{figure}
+
+\begin{corollary}[Zero-truncation realization in arbitrary dimension $d$, spectator magnetic fields, and multi-electron systems]\label{cor:multid}
+Separating the normalized center-of-mass dipole coordinate $X = N^{-1/2}\sum_{a=1}^N \hat{\mathbf{e}}\cdot\mathbf{r}_a$ from the $dN - 1$ orthogonal internal and transverse spectator coordinates $\xi_\perp$, let $H = H_X \otimes I_\perp + I_X \otimes H_\perp$, where $H_X$ is any of the three certified $1$D continuum witnesses of Theorem~\ref{thm:witnesses} (with spectral gap $\Delta$) and $H_\perp$ is any local interacting spectator Hamiltonian acting solely on $\xi_\perp$ with a simple ground state and spectral gap strictly exceeding $\Delta$ (for instance, transverse $2$D/$3$D confinement, a magnetic field acting solely in the spectator coordinates---such as a uniform magnetic field parallel to the dipole axis $\hat{\mathbf{e}}$ in $3$D, where $A_X = 0$ and $\mathbf{A}_\perp(\xi_\perp)$ is independent of $X$---or $N$ interacting electrons with confined relative Coulomb repulsion in any fermionic or bosonic spin-spatial symmetry sector, since $X$ is permutation-invariant). Then the product ground state preserves full particle-exchange symmetry and the spectral gap $\Delta$, attaining the exact same intrinsic responses $\beta_{\mathrm{int}}$ and $\gamma_{\mathrm{int}}$ as Theorem~\ref{thm:witnesses}.
+\end{corollary}
+
+By contrast, a magnetic field with a nonzero component perpendicular to $\hat{\mathbf{e}}$ introduces nonzero mixed field-strength curvature $F_{X\xi} = B_\perp$ preventing tensor-product separation of $X$, and Corollary~\ref{cor:multid} uses a collective potential along $X$ rather than arbitrary additive one-body potentials; the universal outer bounds of Theorems~\ref{thm:gevrey}, \ref{thm:four-line}, \ref{thm:six-line}, \ref{thm:sdp-bounds}, \ref{thm:tensor}, and~\ref{thm:dispersion} remain valid without restriction for arbitrary magnetic fields of any orientation.
+
+\begin{remark}[Witten--Dirichlet Dalgarno--Lewis representation in $1$D]\label{rem:witten}
+In $1$D on $(0, \pi)$ (or on $\mathbb{R}$ with lower integration limit $-\infty$), the ground-state density $\rho(x) = g(x)^2$ eliminates $V(x)$ directly via the Dalgarno--Lewis equation~\cite{MLK16} $-\frac{1}{2}(\rho f')' = -(x - \bar{x})\rho$ with $f = -y/g$, giving $f'(x) = \frac{2}{\rho(x)}\int_0^x (s - \bar{x})\rho(s)\,ds \le 0$ and $\beta = 3\langle y, X y\rangle = -3\int_0^\pi f(x)(f'(x))^2\rho(x)\,dx$ in our $T$-convention, matching the monotone Dalgarno--Lewis structure of our certified witness.
+\end{remark}
+
+\section{Full Tensors, Solution-Phase Observables, and Off-Resonant Dispersion}\label{sec:tensors}
+
+\begin{theorem}[Zero-loss off-diagonal static tensor bounds]\label{thm:tensor}
+Let $H$ be a $d$-dimensional $N$-electron Hamiltonian such that $(H, X_{\hat{\mathbf{u}}}) \in \mathcal{A}$ along every unit direction $\hat{\mathbf{u}} \in S^{d-1}$ (which holds for every KLMN-admissible isotropic-mass magnetic Schr\"odinger operator in Proposition~\ref{prop:physical}, even with arbitrary external magnetic field $\mathbf{B}$). Then for every choice of unit vectors $\mathbf{u}_1,\dots,\mathbf{u}_4 \in S^{d-1}$ (in particular every Cartesian component $\beta_{ijk}, \gamma_{ijkl}$),
+\begin{equation}\label{eq:tensor-bounds}
+  |\beta(\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3)| \le B^*\,\beta_{\max}, \qquad
+  |\gamma(\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3, \mathbf{u}_4)| \le \Gamma_+^*\,\gamma_{\max},
+\end{equation}
+where $B^* = 0.709247$ and $\Gamma_+^* = 0.618096$ (with $\Gamma_-^* = 0.150516$ below) from Theorem~\ref{thm:sdp-bounds}.
+\end{theorem}
+
+\begin{proof}
+Along every unit direction $\hat{\mathbf{u}} \in S^{d-1}$, the directional dipole $X_{\hat{\mathbf{u}}}$ obeys $\sum_a |\nabla_a X_{\hat{\mathbf{u}}}|^2 \equiv 1$, so $|\beta(\hat{\mathbf{u}},\hat{\mathbf{u}},\hat{\mathbf{u}})| \le B^*\beta_{\max}$ and $-\Gamma_-^*\gamma_{\max} \le \gamma(\hat{\mathbf{u}},\hat{\mathbf{u}},\hat{\mathbf{u}},\hat{\mathbf{u}}) \le \Gamma_+^*\gamma_{\max}$. Because the static energy $E(\mathbf{F})$ is real, its formal Taylor tensors $\beta_{ijk}$ and $\gamma_{ijkl}$ are real and totally symmetric even when $\mathbf{B} \neq 0$. By the Kellogg--Banach polarization theorem~\cite{Kel28,Ban38} (choosing a maximizing unit tuple $(\mathbf{u}_1,\dots,\mathbf{u}_m)$ of $|T(\mathbf{u}_1,\dots,\mathbf{u}_m)| = M$ that maximizes $\|\sum_a \mathbf{u}_a\|^2$, any pair $\mathbf{u}_a \neq \mathbf{u}_b$ can be aligned via polarization of the symmetric bilinear slice $B(\mathbf{v},\mathbf{w})$ while strictly increasing $\|\sum \mathbf{u}_c\|^2$), the multilinear operator norm equals the diagonal supremum with constant $1$. Since $\Gamma_-^* < \Gamma_+^*$,~\eqref{eq:tensor-bounds} follows.
+\end{proof}
+
+\begin{corollary}[$3$D solution-phase isotropic observables]\label{cor:solution}
+For every $3$D Hamiltonian in $\mathcal{A}(3, N, E_{10})$, the orientational average $\bar{\gamma} := \frac{1}{5}\sum_{i,j=1}^3 \gamma_{iijj}$ (EFISH/Z-scan/Kerr) and the EFISH vector hyperpolarizability $\beta_i^{\mathrm{vec}} := \sum_{j=1}^3 \beta_{ijj}$ obey
+\begin{equation}\label{eq:solution}
+  -\Gamma_-^*\,\gamma_{\max} \le \bar{\gamma} \le \Gamma_+^*\,\gamma_{\max}, \qquad
+  \|\boldsymbol{\beta}^{\mathrm{vec}}\|_2 \le \frac{5}{2} B^*\,\beta_{\max}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Averaging $\gamma(\hat{\mathbf{u}},\hat{\mathbf{u}},\hat{\mathbf{u}},\hat{\mathbf{u}})$ uniformly over $\hat{\mathbf{u}} \in S^2$ gives $\bar{\gamma}$ identically (since $\mathbb{E}[u_i^4] = 1/5$ and $\mathbb{E}[u_i^2 u_j^2] = 1/15$ for $i \neq j$). Similarly, for any $\hat{\mathbf{w}} \in S^2$, $\mathbb{E}[(\hat{\mathbf{w}}\cdot\hat{\mathbf{u}})\beta(\hat{\mathbf{u}},\hat{\mathbf{u}},\hat{\mathbf{u}})] = \frac{1}{5}\hat{\mathbf{w}}\cdot\boldsymbol{\beta}^{\mathrm{vec}}$ while $\mathbb{E}[|\hat{\mathbf{w}}\cdot\hat{\mathbf{u}}|] = \frac{1}{2}$, yielding~\eqref{eq:solution}.
+\end{proof}
+
+\begin{theorem}[Unconditional off-resonant finite-frequency dispersion bounds]\label{thm:dispersion}
+For every $(H, X) \in \mathcal{A}$ and sub-resonant real frequencies $\omega, \omega_1, \omega_2, \omega_3 \in (-1, 1)$ (in gap units $E_{10} = 1$), let $R(\omega) := (H - \omega)^{-1} Q$ and $y_\omega := R(\omega) X g$ ($H y_\omega = X g + \omega y_\omega$):
+\begin{enumerate}
+\item \emph{Exact dynamic polarizability:} $\alpha(\omega) = \langle x, (R(\omega) + R(-\omega))x\rangle \le \frac{1}{1-\omega^2}$ ($|\omega| < 1$).
+\item \emph{Off-resonant first- and second-hyperpolarizability finiteness:} With $u_\omega := Q X y_\omega$, $t_\omega := \langle x, y_\omega\rangle \le \frac{1}{2(1-\omega)}$, $\|y_\omega\|^2 \le \frac{1}{2(1-\omega)^2}$, and $\omega_- := \max(-\omega, 0)$, applying Theorem~\ref{thm:loc-trk} to $X y_\omega$ yields
+\begin{equation}\label{eq:u-omega}
+  (1-\omega)\|u_\omega\|^2 \le \|u_\omega\| + \frac{2+\omega_-}{4(1-\omega)^2}
+  \;\Longrightarrow\;
+  \|u_\omega\| \le \frac{1 + \sqrt{1 + (2+\omega_-)/(1-\omega)}}{2(1-\omega)}.
+\end{equation}
+Hence every third-order Orr--Ward term satisfies
+\[
+  |\langle g, X R(\omega_1) X R(\omega_2) X g\rangle| = |\langle y_{\omega_1}, u_{\omega_2}\rangle|
+  \le \frac{1 + \sqrt{1 + (2+\max(-\omega_2,0))/(1-\omega_2)}}{2\sqrt{2}\,(1-\omega_1)(1-\omega_2)},
+\]
+and every fourth-order Orr--Ward term satisfies (using $0 \preceq R(\omega_2) \preceq (1-\omega_2)^{-1} Q$ for $|\omega_2| < 1$)
+\[
+  |\langle g, X R(\omega_1) X R(\omega_2) X R(\omega_3) X g\rangle| = |\langle u_{\omega_1}, R(\omega_2) u_{\omega_3}\rangle|
+  \le \frac{\|u_{\omega_1}\|\,\|u_{\omega_3}\|}{1 - \omega_2},
+\]
+with disconnected products $|\langle x, R(\omega_1) x\rangle\langle y_{\omega_2}, y_{\omega_3}\rangle| \le \frac{1}{4(1-\omega_1)(1-\omega_2)(1-\omega_3)}$. By the Orr--Ward sum-over-states dispersion formulas~\cite{OW71}, the contributing resolvent frequency pairs and triples are:
+\begin{itemize}
+\item \emph{Electro-optic Pockels} $\beta(-\omega;\omega,0)$ ($|\omega| < E_{10}$): $(\omega_1,\omega_2) \in \{(\pm\omega, 0),\, (0,\pm\omega),\, (\pm\omega,\pm\omega)\}$ (matching signs in the third pair);
+\item \emph{Second-harmonic generation (SHG)} $\beta(-2\omega;\omega,\omega)$ ($2|\omega| < E_{10}$): $(\omega_1,\omega_2) \in \{(2\omega,\omega),\allowbreak (-\omega,-2\omega),\allowbreak (-\omega,\omega)\}$ (with $\omega \mapsto -\omega$ mirrors for $\beta(+2\omega;-\omega,-\omega)$);
+\item \emph{Optical Kerr} $\gamma(-\omega;\omega,-\omega,\omega)$ ($2|\omega| < E_{10}$): connected triples $(\omega_1,\omega_2,\omega_3)$ with $|\omega_1|, |\omega_3| \le |\omega|$ and $|\omega_2| \in \{0, 2|\omega|\}$, plus disconnected pairs with $|\omega_j| \le |\omega|$;
+\item \emph{Third-harmonic generation (THG)} $\gamma(-3\omega;\omega,\omega,\omega)$ ($3|\omega| < E_{10}$): connected triples with $|\omega_1|, |\omega_3| \le 3|\omega|$ and $|\omega_2| \le 2|\omega|$, plus disconnected pairs with $|\omega_j| \le 3|\omega|$.
+\end{itemize}
+Consequently, all four processes are unconditionally finite across $\mathcal{A}$ below their lowest multi-photon resonances (Figure~\ref{fig:dispersion}). Moreover, because $H y_\omega = X g + \omega y_\omega$ is linear in $(X g, y_\omega)$, Theorem~\ref{thm:loc-trk} yields linear form-level dynamic moment relations on bases $\{X^p g, X^q y_{\omega_j}\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $\mathfrak{q}_H(x,x) = \frac{1}{2}$ and $R(\omega) + R(-\omega) = 2 H (H^2 - \omega^2)^{-1} Q \preceq \frac{2}{1-\omega^2} H Q$ on $\Ran(Q)$ give $\alpha(\omega) \le \frac{2}{1-\omega^2}\mathfrak{q}_H(x,x) = \frac{1}{1-\omega^2}$. For~(2), applying~\eqref{eq:trk-form} to $X y_\omega$ with $H y_\omega = x + \omega y_\omega$ gives $\mathfrak{q}_H(X y_\omega, X y_\omega) = \frac{1}{2}\|y_\omega\|^2 + \Re\langle X y_\omega, X x\rangle + \omega\|X y_\omega\|^2$. Decomposing $X y_\omega = t_\omega g + u_\omega$ with $\mathfrak{q}_H(u_\omega, u_\omega) \ge \|u_\omega\|^2$ and $\|Q X x\| \le 1$, and noting $t_\omega m + \frac{1}{2}\|y_\omega\|^2 \le \frac{1-\omega}{4(1-\omega)^2} + \frac{1}{4(1-\omega)^2} = \frac{2-\omega}{4(1-\omega)^2}$ while $\omega t_\omega^2 \le \frac{\omega_+}{4(1-\omega)^2}$ (where $\omega_+ := \max(\omega, 0)$, so $(2-\omega) + \omega_+ = 2 + \omega_-$ identically for all $\omega \in (-1, 1)$), yields~\eqref{eq:u-omega} and the stated Orr--Ward bounds directly.
+\end{proof}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=13.20cm, height=5.85cm,
+  scale only axis,
+  xmin=0, xmax=1.0,
+  ymin=0.75, ymax=1400,
+  xtick={0, 0.2, 0.3333, 0.5, 0.6667, 0.8, 1.0},
+  xticklabels={$0$, $0.2$, $1/3$, $1/2$, $2/3$, $0.8$, $1$},
+  ytick={1, 3, 10, 30, 100, 300, 1000},
+  yticklabels={$1$, $3$, $10$, $30$, $100$, $300$, $1000$},
+  xlabel={Optical detuning $\omega / E_{10}$ (in gap units)},
+  ylabel={Universal single-term envelope (dimensionless)},
+  xlabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  grid=major, grid style={black!10},
+  legend style={font=\tiny, at={(0.985,0.975)}, anchor=north east, fill=white, fill opacity=0.96,
+                draw=black!25, rounded corners=2pt, inner sep=1.6pt, row sep=0.08pt, cells={anchor=west}},
+  title={Universal off-resonant dispersion envelopes below resonances (Thm.~\ref{thm:dispersion})},
+  title style={font=\footnotesize\bfseries, anchor=south west, at={(0,1.02)}},
+  clip=true,
+]
+  \addplot[holdsK, line width=1.65pt]
+    coordinates {(0.000,1.0000) (0.040,1.0016) (0.080,1.0064) (0.120,1.0146) (0.160,1.0263) (0.200,1.0417) (0.240,1.0611) (0.280,1.0851) (0.320,1.1141) (0.360,1.1489) (0.400,1.1905) (0.440,1.2401) (0.480,1.2994) (0.520,1.3706) (0.560,1.4569) (0.600,1.5625) (0.640,1.6938) (0.680,1.8601) (0.720,2.0764) (0.760,2.3674) (0.800,2.7778) (0.840,3.3967) (0.880,4.4326)};
+  \addlegendentry{Dynamic polarizability $\alpha(\omega) \le (1-\omega^2)^{-1}$ ($|\omega|<1$)}
+
+  \addplot[archBlue, densely dashed, line width=1.55pt]
+    coordinates {(0.000,0.9659) (0.040,1.0573) (0.080,1.1619) (0.120,1.2825) (0.160,1.4224) (0.200,1.5859) (0.240,1.7786) (0.280,2.0076) (0.320,2.2825) (0.360,2.6163) (0.400,3.0265) (0.440,3.5379) (0.480,4.1859) (0.520,5.0225) (0.560,6.1267) (0.600,7.6224) (0.640,9.7128) (0.680,12.7493) (0.720,17.3781) (0.760,24.8902) (0.800,38.1539)};
+  \addlegendentry{Pockels worst single Orr--Ward term ($|\omega|<1$)}
+
+  \addplot[archAmber, densely dashdotted, line width=1.6pt]
+    coordinates {(0.000,0.9659) (0.020,1.0311) (0.040,1.1032) (0.060,1.1833) (0.080,1.2725) (0.100,1.3725) (0.120,1.4850) (0.140,1.6122) (0.160,1.7571) (0.180,1.9230) (0.200,2.1146) (0.220,2.3375) (0.240,2.5995) (0.260,2.9107) (0.280,3.2852) (0.300,3.7426) (0.320,4.3114) (0.340,5.0347) (0.360,5.9800) (0.380,7.2604) (0.400,9.0794) (0.420,11.8452) (0.440,16.5102) (0.450,20.2697)};
+  \addlegendentry{SHG worst single Orr--Ward term ($2|\omega|<1$)}
+
+  \addplot[archSlate, dotted, line width=1.65pt]
+    coordinates {(0.000,1.8660) (0.020,2.0414) (0.040,2.2395) (0.060,2.4643) (0.080,2.7206) (0.100,3.0140) (0.120,3.3519) (0.140,3.7430) (0.160,4.1988) (0.180,4.7335) (0.200,5.3657) (0.220,6.1196) (0.240,7.0275) (0.260,8.1332) (0.280,9.4972) (0.300,11.2054) (0.320,13.3838) (0.340,16.2230) (0.360,20.0261) (0.380,25.3023) (0.400,32.9745) (0.420,44.8985) (0.440,65.4204) (0.450,82.1720)};
+  \addlegendentry{Optical Kerr worst connected term ($2|\omega|<1$)}
+
+  \addplot[failsK, line width=1.65pt]
+    coordinates {(0.000,1.8660) (0.020,2.2590) (0.040,2.7689) (0.060,3.4425) (0.080,4.3504) (0.100,5.6027) (0.120,7.3780) (0.140,9.9774) (0.160,13.9349) (0.180,20.2566) (0.200,30.9869) (0.220,50.7029) (0.240,91.0640) (0.250,128.0000) (0.260,187.7168)};
+  \addlegendentry{THG connected-term box bound ($3|\omega|<1$)}
+
+  \draw[failsK!65, dashed, line width=0.9pt] (axis cs:0.3333, 0.75) -- (axis cs:0.3333, 1400);
+  \draw[archAmber!75, dashed, line width=0.9pt] (axis cs:0.5000, 0.75) -- (axis cs:0.5000, 1400);
+  \node[font=\scriptsize, text=failsK!90!black, anchor=east, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt]
+    at (axis cs:0.322, 480) {$3\omega = E_{10}$};
+  \node[font=\scriptsize, text=archAmber!90!black, anchor=west, fill=white, fill opacity=0.90, text opacity=1, inner sep=1pt]
+    at (axis cs:0.510, 14) {$2\omega = E_{10}$};
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{\textbf{Unconditional off-resonant finite-frequency dispersion envelopes across $\mathcal{A}$ (Theorem~\ref{thm:dispersion}).}
+Universal upper bounds on $\alpha(\omega)$ and the worst single Orr--Ward terms for electro-optic Pockels ($|\omega| < E_{10}$), second-harmonic generation ($2|\omega| < E_{10}$), optical Kerr ($2|\omega| < E_{10}$), and third-harmonic generation ($3|\omega| < E_{10}$) as functions of detuning $\omega/E_{10}$, remaining strictly finite below the respective multi-photon resonance walls at $1/3$, $1/2$, and $1$.}
+\label{fig:dispersion}
+\end{figure}
+
+\section{Discussion}\label{sec:discussion}
+
+Our theorems establish that the local kinetic form identity~\eqref{eq:ims-pq} and ground-state spectral gap alone---without any three-level ansatz, truncation assumption, or potential smoothness---govern the entire static and off-resonant nonlinear optical response hierarchy across arbitrary spatial dimensions, interacting multi-electron Coulomb Hamiltonians, and magnetic fields. The certified two-sided brackets close $99.88\%$, $99.47\%$, and $95.40\%$ of the twenty-six-year limit gaps for $|\beta_{\mathrm{int}}|$, $\gamma_{\mathrm{int}}^-$, and $\gamma_{\mathrm{int}}^+$, respectively (measured as $1 - (\text{bracket width})/|\text{TLA} - \text{inner}|$), and confirm for the first time with full mathematical rigor that the true universal physical extrema lie far inside Kuzyk's classical TLA bounds. Four concrete open problems emerge directly from our framework.
+
+\medskip
+\noindent\textbf{Open Question 8.1 (Exact supremum of $|\beta_{\mathrm{int}}|$ and $\gamma_{\mathrm{int}}$ over $\mathcal{A}$).}
+Does the supremum of $|\beta_{\mathrm{int}}|$ (respectively $\sup_{\mathcal{A}}\gamma_{\mathrm{int}}$ and $\inf_{\mathcal{A}}\gamma_{\mathrm{int}}$) over the full multi-electron $d$-dimensional magnetic Schr\"odinger class $\mathcal{A}$ coincide identically with the $1$D local potential supremum ($\in (0.7088996, 0.709247)$, $(0.5996681, 0.618096)$, $(-0.150516, -0.14998195)$), and is the supremum attained by a singular limiting potential? Resolving exact equality between $1$D and general multi-electron $d$-dimensional optima would determine whether spatial dimensionality, magnetic fields, or electron-electron correlation can ever narrow or widen the fundamental nonlinear-optical envelope.
+
+\medskip
+\noindent\textbf{Conjecture 8.2 (Convergence of the Resolvent--TRK SDP hierarchy to the exact limit gaps).}
+As the moment degree and resolvent depth of the iterative parity gap-defect Resolvent--TRK SDP hierarchy increase, the certified dual bounds converge monotonically to the exact physical extrema $\sup_{\mathcal{A}}|\beta_{\mathrm{int}}|$, $\sup_{\mathcal{A}}\gamma_{\mathrm{int}}$, and $\inf_{\mathcal{A}}\gamma_{\mathrm{int}}$. Proving asymptotic tightness would establish that the local kinetic form identity~\eqref{eq:ims-pq} and spectral gap capture every global constraint on static nonlinear optical susceptibilities.
+
+\medskip
+\noindent\textbf{Open Question 8.3 (Optimal Gevrey-$1$ exponential growth base $C_*$).}
+What is the sharp exponential growth base $C_* := \limsup_{n\to\infty}(\sup_{\mathcal{A}}|e_n|/n!)^{1/n}$ across the gapped local Schr\"odinger class $\mathcal{A}$ (bracketed by Theorems~\ref{thm:gevrey}--\ref{thm:robin} between $(8\sqrt{2})^{-1}$ and $180e$), and does a whole-space smooth or Coulombic potential without boundary conditions also saturate factorial growth? Determining $C_*$ would pinpoint the exact universal large-order asymptotics of Stark perturbation theory independent of potential shape.
+
+\medskip
+\noindent\textbf{Open Question 8.4 (Sharp dispersive envelopes below first resonance).}
+What are the exact tight frequency-dependent envelopes $B^*(\omega/E_{10})$ for off-resonant Pockels and SHG responses across $0 < \omega < E_{10}/2$ obtained by extending our Resolvent--TRK SDP hierarchy to dynamic frequencies (building on Theorem~\ref{thm:dispersion})? Sharp dispersive bounds would directly guide practical near-infrared and telecom photonic materials operating at finite detuning below the optical absorption edge.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{Explicit 22-Harmonic Cosine Coefficients of the Certified Continuum Witnesses}\label{app:coeffs}
+
+Each continuum witness of Theorem~\ref{thm:witnesses} is the Dirichlet Schr\"odinger operator $H = -\frac{1}{2}\frac{d^2}{dx^2} + \sum_{k=1}^{22} c_k \cos(k x)$ on $L^2(0, \pi)$ with the exact decimal (rational) coefficients $c_k$ tabulated in Table~\ref{tab:coeffs}. Both $\gamma_{\mathrm{int}}$ witnesses are reflection-symmetric about $\pi/2$ ($c_k = 0$ for all odd $k$).
+
+\begin{table}[ht]
+\centering
+\caption{Exact $22$-harmonic cosine coefficients $c_k$ defining the three certified continuum Dirichlet witnesses of Theorem~\ref{thm:witnesses}.}\label{tab:coeffs}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Harmonic $k$ & $\beta_{\mathrm{int}} > 0.7088996$ witness & $\gamma_{\mathrm{int}} > +0.5996681$ witness & $\gamma_{\mathrm{int}} < -0.14998195$ witness \\
+\midrule
+$1$ & $-10.931219021604612$ & $0$ & $0$ \\
+$2$ & $-3.3760206932744348$ & $8.31732732268511$ & $3.5487973290990946$ \\
+$3$ & $0.833465017717846$ & $0$ & $0$ \\
+$4$ & $1.0694240085068456$ & $-1.008564129168395$ & $3.144707856519778$ \\
+$5$ & $-2.126444649332796$ & $0$ & $0$ \\
+$6$ & $0.8449906798163809$ & $2.617171198433692$ & $0.5237083346437793$ \\
+$7$ & $2.03171778970964$ & $0$ & $0$ \\
+$8$ & $-0.2838626759708516$ & $-4.304393377599861$ & $-1.4743946843422697$ \\
+$9$ & $2.1832057634216824$ & $0$ & $0$ \\
+$10$ & $1.0197730206094833$ & $2.2681667463093285$ & $-2.4151372146207812$ \\
+$11$ & $1.6540605830641308$ & $0$ & $0$ \\
+$12$ & $1.1397412813614032$ & $-3.115275766921798$ & $-2.560445391672175$ \\
+$13$ & $0.6465733979482098$ & $0$ & $0$ \\
+$14$ & $1.8357994313220332$ & $1.583042098296841$ & $-2.168971496534074$ \\
+$15$ & $0.19422630819472048$ & $0$ & $0$ \\
+$16$ & $0.35859561956967906$ & $-1.706526030403004$ & $-1.476067208136084$ \\
+$17$ & $1.17439540066145$ & $0$ & $0$ \\
+$18$ & $-0.010059612579706029$ & $1.343730388796465$ & $-0.7225740638945374$ \\
+$19$ & $-0.25035111571074287$ & $0$ & $0$ \\
+$20$ & $0.9146130062859031$ & $-0.28886047917958774$ & $-0.16701075170636542$ \\
+$21$ & $-0.43659147605141985$ & $0$ & $0$ \\
+$22$ & $0.05925217292343519$ & $1.388406352551046$ & $0.048264635826218746$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Explicit Single-Cell 5-Vector Rational Dual Certificate Proving \texorpdfstring{$|\beta_{\mathrm{int}}| < 0.772952 < 1$}{|beta| < 0.772952 < 1}}\label{app:cert}
+
+On the $5$-vector basis $\Phi_2 = (g, X g, X^2 g, y, X y)$ with real-part moments $m := \langle g, X^2 g\rangle$, $t := \langle g, X y\rangle$, $l := \langle y, y\rangle$, $m_3 := \langle g, X^3 g\rangle$, $N_2^{\mathrm{re}} := \Re\langle g, X^2 y\rangle$, $\beta_{\mathrm{raw}} := \langle y, X y\rangle$, $M_4 := \langle g, X^4 g\rangle$, $n_3 := \Re\langle g, X^3 y\rangle$, and $q_2 := \langle X y, X y\rangle$, apply Lemma~\ref{lem:secant} on the single global box $(m, t) \in [0, 1/2]^2$ centered at $c = (0, \frac{1}{4}, 0, \frac{1}{4})^T$ (half-width $w = \frac{1}{4}$, equal weights on $(X^2 g, X y)$ giving diagonal padding $\frac{1}{8}$ on indices $2$ and $4$ of the $4\times 4$ real secant gap matrix $M_{\mathrm{sec}} := E_R - G_R + c\mu_R^T + \mu_R c^T - c c^T + \diag(0, \frac{1}{8}, 0, \frac{1}{8})$ on $(X g, X^2 g, y, X y)$). Computing $E_R$ via~\eqref{eq:trk-form}---in particular $\Re\mathfrak{q}_H(X^2 g, X y) = \frac{2}{3}M_4 + t$ at $(p, q) = (2, 1)$ and $\Re\mathfrak{q}_H(y, X y) = N_2^{\mathrm{re}}$ at $(p, q) = (0, 1)$---gives the exact symmetric $4\times 4$ matrix
+\[
+M_{\mathrm{sec}} = \begin{pmatrix}
+\frac{1}{2} - m & -m_3 & m - t & \frac{1}{2}m_3 - N_2^{\mathrm{re}} \\[3pt]
+-m_3 & \frac{5}{2}m - M_4 + \frac{1}{16} & m_3 - N_2^{\mathrm{re}} & \frac{2}{3}M_4 + \frac{1}{4}m + \frac{5}{4}t - n_3 - \frac{1}{16} \\[3pt]
+m - t & m_3 - N_2^{\mathrm{re}} & t - l & N_2^{\mathrm{re}} - \beta_{\mathrm{raw}} \\[3pt]
+\frac{1}{2}m_3 - N_2^{\mathrm{re}} & \frac{2}{3}M_4 + \frac{1}{4}m + \frac{5}{4}t - n_3 - \frac{1}{16} & N_2^{\mathrm{re}} - \beta_{\mathrm{raw}} & n_3 + \frac{1}{2}l + \frac{1}{2}t - q_2 + \frac{1}{16}
+\end{pmatrix}.
+\]
+Paired with the four nonnegative box scalar cuts $(m,\, t,\, \frac{1}{2}-m,\, \frac{1}{2}-t)$ in that exact order ($0 \le m \le \frac{1}{2}$, $0 \le t \le \frac{1}{2}$), the strictly positive-definite rational dual matrices $Y_G \in \mathbb{Q}^{5\times 5}$ (paired with the real-part Gram matrix $G_0$ on $\Phi_2$), $Y_D \in \mathbb{Q}^{4\times 4}$ (paired with $M_{\mathrm{sec}}$), and nonnegative scalar cut multipliers $\lambda = (\lambda_1,\lambda_2,\lambda_3,\lambda_4) \in \mathbb{Q}_{\ge 0}^4$ below satisfy the exact rational identity
+\[
+  \frac{271269601583}{800000000000} - \langle y, X y\rangle
+  = \Tr(Y_G G_0) + \Tr(Y_D M_{\mathrm{sec}})
+  + \lambda_1 m + \lambda_2 t + \lambda_3\!\left(\tfrac{1}{2}-m\right) + \lambda_4\!\left(\tfrac{1}{2}-t\right) \;\ge\; 0,
+\]
+where every non-objective moment coefficient cancels identically to $0$ (for example, $M_4$: $(Y_G)_{3,3} - (Y_D)_{2,2} + \frac{4}{3}(Y_D)_{2,4} = \frac{10235117861 - 36131651133 + 25896533272}{3\cdot 10^{11}} = 0$; $m$: $\frac{740 + 1000518 - 1001258}{10^{11}} = 0$; $t$: $\frac{427 + 1000573 - 1001000}{10^{11}} = 0$; $\beta_{\mathrm{raw}}$: $2(Y_G)_{4,5} - 2(Y_D)_{3,4} = -1$; and constant: $(Y_G)_{1,1} + \frac{1}{2}(Y_D)_{1,1} + \frac{1}{16}(Y_D)_{2,2} - \frac{1}{8}(Y_D)_{2,4} + \frac{1}{16}(Y_D)_{4,4} + \frac{1}{2}(\lambda_3 + \lambda_4) = \frac{271269601583}{800000000000}$), proving $|\beta_{\mathrm{int}}| \le 3^{3/4}\cdot \frac{271269601583}{800000000000} < 0.772952 < 1$ across all $(H, X) \in \mathcal{A}$ with zero solver trust:
+
+\medskip
+\noindent\textbf{Symmetric dual matrix $Y_G \in \mathbb{Q}^{5\times 5}$ (rows indexed by $(g, X g, X^2 g, y, X y)$):}
+\begin{align*}
+  \text{Row 1:}&\quad \left(\tfrac{461124739}{25000000000},\; -\tfrac{13593903189}{100000000000},\; -\tfrac{10030035691}{400000000000},\; \tfrac{492608127}{2500000000},\; -\tfrac{11935722441}{400000000000}\right), \\
+  \text{Row 2:}&\quad \left(-\tfrac{13593903189}{100000000000},\; \tfrac{50121015193}{50000000000},\; \tfrac{7396114117}{40000000000},\; -\tfrac{72649547493}{50000000000},\; \tfrac{22003417507}{100000000000}\right), \\
+  \text{Row 3:}&\quad \left(-\tfrac{10030035691}{400000000000},\; \tfrac{7396114117}{40000000000},\; \tfrac{10235117861}{300000000000},\; -\tfrac{26801614487}{100000000000},\; \tfrac{8117384569}{200000000000}\right), \\
+  \text{Row 4:}&\quad \left(\tfrac{492608127}{2500000000},\; -\tfrac{72649547493}{50000000000},\; -\tfrac{26801614487}{100000000000},\; \tfrac{421223272707}{200000000000},\; -\tfrac{31893896077}{100000000000}\right), \\
+  \text{Row 5:}&\quad \left(-\tfrac{11935722441}{400000000000},\; \tfrac{22003417507}{100000000000},\; \tfrac{8117384569}{200000000000},\; -\tfrac{31893896077}{100000000000},\; \tfrac{4830882067}{100000000000}\right).
+\end{align*}
+
+\noindent\textbf{Symmetric dual matrix $Y_D \in \mathbb{Q}^{4\times 4}$ (rows indexed by $(X g, X^2 g, y, X y)$):}
+\begin{align*}
+  \text{Row 1:}&\quad \left(\tfrac{63635587833}{100000000000},\; \tfrac{1311472313}{5000000000},\; -\tfrac{2029318747}{6250000000},\; \tfrac{11137491951}{100000000000}\right), \\
+  \text{Row 2:}&\quad \left(\tfrac{1311472313}{5000000000},\; \tfrac{12043883711}{100000000000},\; \tfrac{135650937}{6250000000},\; \tfrac{3237066659}{50000000000}\right), \\
+  \text{Row 3:}&\quad \left(-\tfrac{2029318747}{6250000000},\; \tfrac{135650937}{6250000000},\; \tfrac{213027077387}{100000000000},\; \tfrac{18106103923}{100000000000}\right), \\
+  \text{Row 4:}&\quad \left(\tfrac{11137491951}{100000000000},\; \tfrac{3237066659}{50000000000},\; \tfrac{18106103923}{100000000000},\; \tfrac{4830882067}{100000000000}\right).
+\end{align*}
+
+\noindent\textbf{Nonnegative scalar cut multipliers:}
+\[
+  \lambda = \left(\tfrac{500259}{50000000000},\; \tfrac{1000573}{100000000000},\; \tfrac{500629}{50000000000},\; \tfrac{1001}{100000000}\right).
+\]
+
+{\raggedright\raggedbottom
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.4pt plus 0.2pt}
+\interlinepenalty=10000
+\footnotesize
+
+\bibitem{ALWP12}
+T.~J.~Atherton, J.~E.~Lesnefsky, G.~A.~Wiggers, and R.~G.~Petschek, \emph{Maximizing the hyperpolarizability poorly determines the potential}, J. Opt. Soc. Am. B \textbf{29} (2012), no.~3, 513--520, \url{https://doi.org/10.1364/JOSAB.29.000513}
+
+\bibitem{AH77}
+J.~E.~Avron and I.~W.~Herbst, \emph{Spectral and scattering theory of Schr\"{o}dinger operators related to the Stark effect}, Commun. Math. Phys. \textbf{52} (1977), no.~3, 239--254, \url{https://doi.org/10.1007/BF01609485}
+
+\bibitem{Ban38}
+S.~Banach, \emph{\"{U}ber homogene Polynome in $(L^2)$}, Studia Math. \textbf{7} (1938), no.~1, 36--44, \url{https://doi.org/10.4064/sm-7-1-36-44}
+
+\bibitem{BGHS79}
+L.~Benassi, V.~Grecchi, E.~M.~Harrell, and B.~Simon, \emph{Bender--Wu formula and the Stark effect in hydrogen}, Phys. Rev. Lett. \textbf{42} (1979), no.~11, 704--707, \url{https://doi.org/10.1103/PhysRevLett.42.704}
+
+\bibitem{GG78}
+S.~Graffi and V.~Grecchi, \emph{Resonances in Stark effect and perturbation theory}, Commun. Math. Phys. \textbf{62} (1978), no.~1, 83--96, \url{https://doi.org/10.1007/BF01940333}
+
+\bibitem{HHK20}
+X.~Han, S.~A.~Hartnoll, and J.~Kruthoff, \emph{Bootstrapping matrix quantum mechanics}, Phys. Rev. Lett. \textbf{125} (2020), no.~4, 041601, \url{https://doi.org/10.1103/PhysRevLett.125.041601}
+
+\bibitem{HS78}
+I.~W.~Herbst and B.~Simon, \emph{Stark effect revisited}, Phys. Rev. Lett. \textbf{41} (1978), no.~2, 67--69, \url{https://doi.org/10.1103/PhysRevLett.41.67}
+
+\bibitem{Hun86}
+W.~Hunziker, \emph{Distortion analyticity and molecular resonance curves}, Ann. Inst. H. Poincar\'{e} Phys. Th\'{e}or. \textbf{45} (1986), no.~4, 339--358, \url{https://www.numdam.org/item/AIHPA_1986__45_4_339_0/}
+
+\bibitem{JSP25}
+W.~J.~Jankowski, R.-J.~Slager, and M.~Pizzochero, \emph{Enhancing the hyperpolarizability of crystals with quantum geometry}, Phys. Rev. Lett. \textbf{135} (2025), no.~12, 126606, \url{https://doi.org/10.1103/z7lp-pqp6}
+
+\bibitem{Kel28}
+O.~D.~Kellogg, \emph{On bounded polynomials in several variables}, Math. Z. \textbf{27} (1928), no.~1, 55--64, \url{https://doi.org/10.1007/BF01171085}
+
+\bibitem{Kuz00a}
+M.~G.~Kuzyk, \emph{Physical limits on electronic nonlinear molecular susceptibilities}, Phys. Rev. Lett. \textbf{85} (2000), no.~6, 1218--1221, \url{https://doi.org/10.1103/PhysRevLett.85.1218}
+
+\bibitem{Kuz00b}
+M.~G.~Kuzyk, \emph{Fundamental limits on third-order molecular susceptibilities}, Opt. Lett. \textbf{25} (2000), no.~16, 1183--1185, \url{https://doi.org/10.1364/OL.25.001183}
+
+\bibitem{LK13}
+R.~Lytel and M.~G.~Kuzyk, \emph{Dressed quantum graphs with optical nonlinearities approaching the fundamental limit}, J. Nonlinear Opt. Phys. Mater. \textbf{22} (2013), no.~4, 1350041, \url{https://doi.org/10.1142/S0218863513500410}
+
+\bibitem{LMCK17}
+R.~Lytel, S.~M.~Mossman, E.~L.~Crowell, and M.~G.~Kuzyk, \emph{Exact fundamental limits of the first and second hyperpolarizabilities}, Phys. Rev. Lett. \textbf{119} (2017), no.~7, 073902, \url{https://doi.org/10.1103/PhysRevLett.119.073902}
+
+\bibitem{LSSK13}
+R.~Lytel, S.~Shafei, J.~H.~Smith, and M.~G.~Kuzyk, \emph{Influence of geometry and topology of quantum graphs on their nonlinear optical properties}, Phys. Rev. A \textbf{87} (2013), no.~4, 043824, \url{https://doi.org/10.1103/PhysRevA.87.043824}
+
+\bibitem{MLK16}
+S.~M.~Mossman, R.~Lytel, and M.~G.~Kuzyk, \emph{Dalgarno--Lewis perturbation theory for nonlinear optics}, J. Opt. Soc. Am. B \textbf{33} (2016), no.~12, E31--E39, \url{https://doi.org/10.1364/JOSAB.33.000E31}
+
+\bibitem{OW71}
+B.~J.~Orr and J.~F.~Ward, \emph{Perturbation theory of the non-linear optical polarization of an isolated system}, Mol. Phys. \textbf{20} (1971), no.~3, 513--526, \url{https://doi.org/10.1080/00268977100100481}
+
+\bibitem{SK13}
+S.~Shafei and M.~G.~Kuzyk, \emph{Paradox of the many-state catastrophe of fundamental limits and the three-state conjecture}, Phys. Rev. A \textbf{88} (2013), no.~2, 023863, \url{https://doi.org/10.1103/PhysRevA.88.023863}
+
+\bibitem{SACO79}
+H.~J.~Silverstone, B.~G.~Adams, J.~\v{C}\'{i}\v{z}ek, and P.~Otto, \emph{Stark effect in hydrogen: dispersion relation, asymptotic formulas, and calculation of the ionization rate via high-order perturbation theory}, Phys. Rev. Lett. \textbf{43} (1979), no.~20, 1498--1501, \url{https://doi.org/10.1103/PhysRevLett.43.1498}
+
+\bibitem{Sim82}
+B.~Simon, \emph{Large orders and summability of eigenvalue perturbation theory: a mathematical overview}, Int. J. Quantum Chem. \textbf{21} (1982), no.~1, 3--25, \url{https://doi.org/10.1002/qua.560210103}
+
+\bibitem{TR19}
+L.~Z.~Tan and A.~M.~Rappe, \emph{Upper limit on shift current generation in extended systems}, Phys. Rev. B \textbf{100} (2019), no.~8, 085102, \url{https://doi.org/10.1103/PhysRevB.100.085102}
+
+\bibitem{WK09}
+D.~S.~Watkins and M.~G.~Kuzyk, \emph{Optimizing the hyperpolarizability tensor using external electromagnetic fields and nuclear placement}, J. Chem. Phys. \textbf{131} (2009), no.~6, 064110, \url{https://doi.org/10.1063/1.3205309}
+
+\bibitem{WK11}
+D.~S.~Watkins and M.~G.~Kuzyk, \emph{The effect of electron interactions on the universal properties of systems with optimized off-resonant intrinsic hyperpolarizability}, J. Chem. Phys. \textbf{134} (2011), no.~9, 094109, \url{https://doi.org/10.1063/1.3560031}
+
+\bibitem{ZKW06}
+J.~Zhou, M.~G.~Kuzyk, and D.~S.~Watkins, \emph{Pushing the hyperpolarizability to the limit}, Opt. Lett. \textbf{31} (2006), no.~19, 2891--2893, \url{https://doi.org/10.1364/OL.31.002891}
+
+\bibitem{ZSWK07}
+J.~Zhou, U.~B.~Szafruga, D.~S.~Watkins, and M.~G.~Kuzyk, \emph{Optimizing potential energy functions for maximal intrinsic hyperpolarizability}, Phys. Rev. A \textbf{76} (2007), no.~5, 053831, \url{https://doi.org/10.1103/PhysRevA.76.053831}
+
+\end{thebibliography}}
+
+\end{document}
