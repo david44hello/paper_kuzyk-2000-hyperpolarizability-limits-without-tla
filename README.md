@@ -1,7 +1,9 @@
 # Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz
 
 **Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.02` (December 13, 2026)
+**Version:** `v1.02` (December 13, 2026)  
+**Zenodo Concept DOI:** https://doi.org/10.5281/zenodo.25174319  
+**Hexagon:** https://hexagonmath.org/2612.01912
 
 ## Abstract
 
