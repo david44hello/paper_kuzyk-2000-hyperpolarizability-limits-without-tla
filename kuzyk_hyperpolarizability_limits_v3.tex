@@ -47,17 +47,25 @@
 \renewcommand{\Im}{\impart}
 
 \title[Kuzyk's Fundamental Hyperpolarizability Limits Without TLA]{Kuzyk's (2000) Fundamental Hyperpolarizability Limits Hold Strictly Without the Three-Level Ansatz}
-\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 13, 2026. This version: December 13, 2026.}}
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{\href{https://doi.org/10.5281/zenodo.25174320}{December 13, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/MUHRW.CFUCE}{mathpreprints.org/MUHRW.CFUCE}}}
 \subjclass[2020]{Primary 81V55, 81Q15, 78A60; Secondary 47A55, 90C22}
 \keywords{Kuzyk fundamental limits, nonlinear optics, hyperpolarizability, Thomas--Reiche--Kuhn sum rules, quantum bootstrap, semidefinite programming, Stark perturbation theory}
 
 \begin{document}
 
 \begin{abstract}
-For twenty-six years, Kuzyk's fundamental limits on electronic first and second hyperpolarizabilities ($\beta$ and $\gamma$) relied on the unproved three-level ansatz (TLA); dropping it under truncated Thomas--Reiche--Kuhn (TRK) sum rules causes bounds to diverge (the many-state catastrophe). Across all gapped local $N$-electron $d$-dimensional magnetic Schr\"odinger Hamiltonians $\mathcal{A}(d,N,E_{10})$ with arbitrary KLMN-admissible interactions, we resolve this problem without the TLA. Using a form-level magnetic localization identity, we prove universal Gevrey-$1$ all-order Stark bounds $|e_n| \le (180e)^n n!$ ($n \ge 2$) matched by a half-line Robin witness $|e_n| \ge (8\sqrt{2})^{-n} n!$, an elementary six-line proof of $\gamma_{\mathrm{int}} \ge -0.24 > -1/4$, and certified rational Resolvent--TRK semidefinite dual bounds paired with interval-certified continuum Dirichlet witnesses bracketing all three extrema: $0.7088996 < \sup_{\mathcal{A}}|\beta_{\mathrm{int}}| < 0.709247$, $0.5996681 < \sup_{\mathcal{A}}\gamma_{\mathrm{int}} < 0.618096$, and $-0.150516 < \inf_{\mathcal{A}}\gamma_{\mathrm{int}} < -0.14998195$ (closing $99.88\%$, $95.40\%$, and $99.47\%$ of the classical limit gaps). Zero-loss Banach--Kellogg off-diagonal tensor bounds, solution-phase limits, and off-resonant finite-frequency finiteness follow identically.
+For twenty-six years, Kuzyk's fundamental limits on electronic first and second hyperpolarizabilities ($\beta$ and $\gamma$) relied on the unproved three-level ansatz (TLA); dropping it under truncated Thomas--Reiche--Kuhn (TRK) sum rules causes bounds to diverge (the many-state catastrophe). Across all gapped local $N$-electron $d$-dimensional magnetic Schr\"odinger Hamiltonians $\mathcal{A}(d,N,E_{10})$ with arbitrary KLMN-admissible interactions, we resolve this problem without the TLA. Using a form-level magnetic localization identity, we prove universal Gevrey-$1$ all-order Stark bounds $|e_n| \le (180e)^n n!$ ($n \ge 2$) matched by a half-line Robin witness $|e_n| \ge (8\sqrt{2})^{-n} n!$, an elementary six-line proof of $\gamma_{\mathrm{int}} \ge -0.24 > -1/4$, and certified rational Resolvent--TRK semidefinite dual bounds paired with interval-certified continuum Dirichlet witnesses bracketing all three extrema: $0.7088996 < \sup_{\mathcal{A}}|\beta_{\mathrm{int}}| < 0.709247$, $0.5996681 < \sup_{\mathcal{A}}\gamma_{\mathrm{int}} < 0.618096$, and $-0.150516 < \inf_{\mathcal{A}}\gamma_{\mathrm{int}} < -0.14998195$ (closing $99.88\%$, $95.40\%$, and $99.47\%$ of the classical limit gaps). Zero-loss Banach--Kellogg off-diagonal tensor bounds, solution-phase limits, and off-resonant finite-frequency finiteness follow identically.\footnotemark[2]
 \end{abstract}
 
 \maketitle
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_kuzyk-2000-hyperpolarizability-limits-without-tla/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-14, 02:57 UTC} --- v1.02: \href{https://doi.org/10.5281/zenodo.25174320}{doi:10.5281/zenodo.25174320} (latest \href{https://doi.org/10.5281/zenodo.25174319}{25174319}) $\cdot$ \href{https://github.com/david44hello/paper_kuzyk-2000-hyperpolarizability-limits-without-tla/tree/v1.02}{GitHub v1.02} $\cdot$ \href{https://hexagonmath.org/2612.01912}{Hexagon 2612.01912}
+\item \textbf{2026-12-17, 21:21 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25345491}{doi:10.5281/zenodo.25345491}
+\item \textbf{2026-12-23, 03:19 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25550556}{doi:10.5281/zenodo.25550556} $\cdot$ \href{https://github.com/david44hello/paper_kuzyk-2000-hyperpolarizability-limits-without-tla/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_kuzyk-2000-hyperpolarizability-limits-without-tla/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). The one checked statement (the bounds of~Theorems~3.1, 4.1, 4.2, and~7.3 and of Appendix~B for abstract gapped systems, the recursion bound behind~Theorem~3.2, Lemma~5.1, the polarization step of Theorem~7.1, and the averaging step of Corollary~7.2) is proved from identity~(4) on a common domain of the Hamiltonian, the dipole operator, and the resolvents, which this paper proves by hand in~Theorem~2.4 and which only the bounds for abstract systems use, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Proposition~2.2, Lemmas~2.3 and~5.2, Theorems~2.4, 3.1, 3.2, 4.1, 4.2, 5.3, 6.1, 7.1, and~7.3, and Corollaries~6.2 and~7.2 are not formalized as stated.}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -944,7 +952,7 @@ What is the sharp exponential growth base $C_* := \limsup_{n\to\infty}(\sup_{\ma
 What are the exact tight frequency-dependent envelopes $B^*(\omega/E_{10})$ for off-resonant Pockels and SHG responses across $0 < \omega < E_{10}/2$ obtained by extending our Resolvent--TRK SDP hierarchy to dynamic frequencies (building on Theorem~\ref{thm:dispersion})? Sharp dispersive bounds would directly guide practical near-infrared and telecom photonic materials operating at finite detuning below the optical absorption edge.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \appendix
 
